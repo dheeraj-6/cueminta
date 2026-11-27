@@ -67,15 +67,16 @@ h1 em { color: var(--primary); font-style: normal; }
 .player-wrap { position: relative; overflow: hidden; background: #000; border-radius: 12px; }
 .video-frame { aspect-ratio: 16 / 9; }
 .video-frame iframe { width: 100%; height: 100%; display: block; }
-.mark-drawer { position: absolute; z-index: 3; right: 12px; bottom: 58px; width: min(620px, calc(100% - 24px)); color: var(--text); background: rgba(0, 0, 0, .92); border: 1px solid var(--outline); border-radius: 15px; box-shadow: 0 18px 48px rgba(0, 0, 0, .65); backdrop-filter: blur(16px); }
-.mark-drawer-toggle { width: 100%; min-height: 48px; padding: 0 15px; display: flex; align-items: center; gap: 10px; color: var(--text); background: transparent; border: 0; border-radius: 14px; font-weight: 600; text-align: left; }
+.mark-drawer { position: absolute; z-index: 3; right: 12px; bottom: 58px; width: min(680px, calc(100% - 24px)); color: var(--text); background: rgba(0, 0, 0, .94); border: 1px solid var(--outline); border-radius: 15px; box-shadow: 0 18px 48px rgba(0, 0, 0, .7); backdrop-filter: blur(18px); }
+.mark-drawer-toggle { width: 100%; min-height: 46px; padding: 0 14px; display: flex; align-items: center; gap: 10px; color: var(--text); background: transparent; border: 0; border-radius: 14px; font-weight: 600; text-align: left; }
 .mark-plus { width: 25px; height: 25px; display: grid; place-items: center; color: white; background: var(--primary); border-radius: 8px; font-size: 1.15rem; line-height: 1; }
+.drawer-hint { color: var(--muted); font-size: .75rem; font-weight: 400; }
 .drawer-chevron { width: 8px; height: 8px; margin-left: auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(225deg); transition: transform .15s; }
 .mark-drawer.is-open .drawer-chevron { transform: rotate(45deg); }
-.mark-controls { padding: 0 12px 12px; }
+.mark-controls { padding: 0 10px 10px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 8px; }
 .overlay-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.overlay-presets .preset { min-height: 52px; padding: 7px 5px; }
-.overlay-precise { margin-top: 10px; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--outline-soft); }
+.overlay-presets .preset { min-height: 58px; padding: 7px 5px; }
+.overlay-precise { grid-column: 1 / -1; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--outline-soft); }
 .precise-actions { display: flex; gap: 8px; }
 .now-playing { min-height: 68px; padding: 14px 4px 0; display: flex; align-items: flex-start; justify-content: space-between; color: white; }
 .now-playing .micro-label { color: #ff8ca2; }
@@ -91,7 +92,7 @@ h2 { margin: 0; font-size: 1.375rem; font-weight: 500; letter-spacing: -.015em; 
 .preset:hover { background: #271015; border-color: var(--primary); }
 .preset span { display: block; font-weight: 700; }
 .preset small { display: block; margin-top: 3px; color: var(--muted); font-size: .75rem; }
-.custom-range { margin-top: 8px; padding: 10px; display: grid; grid-template-columns: 1fr auto auto auto; align-items: end; gap: 8px; background: #000; border: 1px solid var(--outline-soft); border-radius: 12px; }
+.custom-range { margin: 0; padding: 8px; display: grid; grid-template-columns: auto auto auto auto; align-items: end; justify-content: space-between; gap: 6px; background: #000; border: 1px solid var(--outline-soft); border-radius: 12px; }
 .custom-range > strong { align-self: center; font-size: .875rem; font-weight: 500; }
 .custom-range label { color: var(--muted); font-size: .75rem; }
 .custom-range label span { margin-top: 4px; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
@@ -192,6 +193,8 @@ h2 { margin: 0; font-size: 1.375rem; font-weight: 500; letter-spacing: -.015em; 
   .player-wrap { border-radius: 9px; }
   .mark-drawer { position: static; width: 100%; margin-top: 8px; background: #000; border-radius: 12px; box-shadow: none; backdrop-filter: none; }
   .mark-drawer-toggle { min-height: 50px; }
+  .drawer-hint { display: none; }
+  .mark-controls { display: block; }
   .overlay-presets .preset { min-height: 54px; display: block; padding: 7px 5px; text-align: center; }
   .overlay-presets .preset small { margin-top: 2px; }
   .overlay-precise { align-items: stretch; flex-direction: column; }
