@@ -101,22 +101,26 @@
 
         <section id="log-section" class="log-section">
           <div class="log-header">
-            <div><span class="step">02</span><h2>Your timestamp log</h2><span id="count" class="count">0 clips</span></div>
+            <div class="log-title"><span class="step">02</span><div><h2>Your timestamp log</h2><p>Review, organize and share every marked moment.</p></div><span id="count" class="count">0 clips</span></div>
             <div class="log-actions">
-              <button id="undo" class="secondary" disabled>Undo</button>
-              <label class="format-picker">Format
-                <select id="export-format" aria-label="Timestamp export format">
-                  <option value="text">Plain text</option>
-                  <option value="markdown">Markdown</option>
-                  <option value="csv">CSV</option>
-                  <option value="json">JSON backup</option>
-                </select>
-              </label>
-              <button id="copy-all" class="secondary" disabled>Copy</button>
-              <button id="share-all" class="secondary" disabled>Share</button>
-              <button id="whatsapp" class="secondary" disabled>WhatsApp</button>
-              <button id="download-file" class="secondary" disabled>Download</button>
-              <button id="import-file" class="secondary" type="button">Import</button>
+              <div class="action-group action-group-primary">
+                <button id="undo" class="secondary" disabled>Undo</button>
+                <button id="copy-all" class="secondary" disabled>Copy</button>
+                <button id="share-all" class="secondary" disabled>Share</button>
+                <button id="whatsapp" class="secondary" disabled>WhatsApp</button>
+              </div>
+              <div class="action-group action-group-files">
+                <label class="format-picker"><span>Export as</span>
+                  <select id="export-format" aria-label="Timestamp export format">
+                    <option value="text">Plain text</option>
+                    <option value="markdown">Markdown</option>
+                    <option value="csv">CSV</option>
+                    <option value="json">JSON backup</option>
+                  </select>
+                </label>
+                <button id="download-file" class="secondary" disabled>Download</button>
+                <button id="import-file" class="secondary" type="button">Import</button>
+              </div>
               <input id="file-input" type="file" accept=".json,.csv,application/json,text/csv" hidden />
               <button id="clear-all" class="danger" disabled>Clear</button>
             </div>
