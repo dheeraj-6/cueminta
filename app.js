@@ -101,6 +101,15 @@ $("#load-form").addEventListener("submit", (event) => {
 
 urlInput.addEventListener("paste", () => setTimeout(() => loadStream(false), 0));
 
+$("#mark-controls-toggle").addEventListener("click", () => {
+  const button = $("#mark-controls-toggle");
+  const controls = $("#mark-controls");
+  const open = button.getAttribute("aria-expanded") !== "true";
+  button.setAttribute("aria-expanded", String(open));
+  controls.hidden = !open;
+  $("#mark-drawer").classList.toggle("is-open", open);
+});
+
 function showError(message) { $("#url-error").textContent = message; }
 function getTime() { return playerReady ? Math.max(0, Math.floor(player.getCurrentTime() || 0)) : 0; }
 function formatTime(seconds) {

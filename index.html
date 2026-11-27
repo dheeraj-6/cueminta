@@ -64,39 +64,36 @@
 
         <section id="workspace" class="workspace" hidden>
           <div class="player-panel">
-            <div class="player-wrap"><div id="player"></div></div>
+            <div class="player-wrap">
+              <div class="video-frame"><div id="player"></div></div>
+              <div id="mark-drawer" class="mark-drawer">
+                <button id="mark-controls-toggle" class="mark-drawer-toggle" type="button" aria-expanded="false" aria-controls="mark-controls">
+                  <span class="mark-plus">+</span><span>Mark moment</span><span class="drawer-chevron" aria-hidden="true"></span>
+                </button>
+                <div id="mark-controls" class="mark-controls" hidden>
+                  <div class="overlay-presets" aria-label="Quick timestamp ranges">
+                    <button class="preset" data-minutes="1"><span>± 1 min</span><small>2 min total</small></button>
+                    <button class="preset" data-minutes="3"><span>± 3 min</span><small>6 min total</small></button>
+                    <button class="preset" data-minutes="5"><span>± 5 min</span><small>10 min total</small></button>
+                  </div>
+                  <div class="custom-range" aria-labelledby="custom-range-title">
+                    <strong id="custom-range-title">Custom</strong>
+                    <label>Before <span><input id="custom-before" type="number" min="0" max="120" step="0.5" value="1" inputmode="decimal" /> min</span></label>
+                    <label>After <span><input id="custom-after" type="number" min="0" max="120" step="0.5" value="1" inputmode="decimal" /> min</span></label>
+                    <button id="add-custom" class="secondary" type="button">Add range</button>
+                  </div>
+                  <div class="overlay-precise">
+                    <div class="manual-status"><span id="clip-dot" class="clip-dot"></span><div><strong id="manual-title">Ready to capture</strong><small id="manual-copy">Start at the current playhead</small></div></div>
+                    <div class="precise-actions"><button id="mark-now" class="secondary" type="button">Single timestamp</button><button id="clip-toggle" class="clip-button" type="button">Start clip</button></div>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="now-playing">
               <div><span class="micro-label">CURRENT POSITION</span><strong id="current-time">00:00:00</strong></div>
               <span id="player-state" class="state">Ready</span>
             </div>
           </div>
-
-          <aside class="controls-panel">
-            <div class="panel-heading">
-              <div><span class="step">01</span><h2>Mark this section</h2></div>
-              <p>Create a range centered on the current playhead.</p>
-            </div>
-            <div class="preset-grid">
-              <button class="preset" data-minutes="1"><span>± 1 min</span><small>2 min total</small></button>
-              <button class="preset" data-minutes="3"><span>± 3 min</span><small>6 min total</small></button>
-              <button class="preset" data-minutes="5"><span>± 5 min</span><small>10 min total</small></button>
-            </div>
-
-            <div class="custom-range" aria-labelledby="custom-range-title">
-              <strong id="custom-range-title">Custom range</strong>
-              <label>Before <span><input id="custom-before" type="number" min="0" max="120" step="0.5" value="1" inputmode="decimal" /> min</span></label>
-              <label>After <span><input id="custom-after" type="number" min="0" max="120" step="0.5" value="1" inputmode="decimal" /> min</span></label>
-              <button id="add-custom" class="secondary" type="button">Add range</button>
-            </div>
-
-            <div class="divider"><span>OR MARK PRECISELY</span></div>
-
-            <div class="manual-card">
-              <div class="manual-status"><span id="clip-dot" class="clip-dot"></span><div><strong id="manual-title">Ready to capture</strong><small id="manual-copy">Start at the current playhead</small></div></div>
-              <button id="clip-toggle" class="clip-button">Start clip</button>
-            </div>
-            <button id="mark-now" class="text-button">Add a single timestamp instead</button>
-          </aside>
 
           <section class="live-chat-panel" aria-labelledby="live-chat-title">
             <div class="live-chat-header">
