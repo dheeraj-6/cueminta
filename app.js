@@ -62,6 +62,17 @@ function createPlayer(videoId) {
   });
 }
 
+function updateLiveChat(videoId) {
+  const chat = $("#live-chat");
+  const streamUrl = `https://www.youtube.com/watch?v=${videoId}`;
+  const chatUrl = new URL("https://www.youtube.com/live_chat");
+  chatUrl.searchParams.set("v", videoId);
+  chatUrl.searchParams.set("embed_domain", window.location.hostname);
+  chatUrl.searchParams.set("dark_theme", "1");
+  chat.src = chatUrl.toString();
+  $("#open-live-chat").href = streamUrl;
+}
+
 function loadStream(reportInvalid = true) {
   const id = extractVideoId(urlInput.value);
   if (!id) {
@@ -71,6 +82,7 @@ function loadStream(reportInvalid = true) {
   showError("");
   currentVideoId = id;
   currentVideoUrl = `https://www.youtube.com/watch?v=${id}`;
+  updateLiveChat(id);
   pendingVideoId = id;
   manualStart = null;
   updateManualUI();
