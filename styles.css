@@ -167,11 +167,9 @@ h2 { margin: 0; font-size: 1.375rem; font-weight: 500; letter-spacing: -.015em; 
 .email-card { display: grid; grid-template-columns: .8fr 1.2fr; gap: 44px; align-items: center; margin-top: 22px; padding: 24px; background: #000; border: 1px solid var(--outline-soft); border-radius: 18px; }
 .email-copy h3 { margin: 6px 0 4px; font-size: 1.125rem; font-weight: 500; }
 .email-copy p { max-width: 400px; margin: 0; color: var(--muted); font-size: .875rem; }
-.about-card { margin: 0 0 48px; padding: 24px; display: grid; grid-template-columns: .8fr 1.4fr auto; align-items: center; gap: 32px; border-top: 1px solid var(--outline-soft); border-bottom: 1px solid var(--outline-soft); }
+.about-card { margin: 0 0 48px; padding: 24px; display: grid; grid-template-columns: .8fr 1.4fr; align-items: center; gap: 32px; border-top: 1px solid var(--outline-soft); border-bottom: 1px solid var(--outline-soft); }
 .about-card h2 { margin-top: 5px; }
 .about-card p { margin: 0; color: var(--muted); font-size: .9375rem; }
-.about-card a { color: var(--primary); font-size: .875rem; font-weight: 500; text-decoration: none; }
-.about-card a:hover { text-decoration: underline; }
 .toast { position: fixed; z-index: 50; left: 50%; bottom: 24px; opacity: 0; transform: translate(-50%, 10px); padding: 12px 18px; color: white; background: #28282d; border: 1px solid #3c3c42; border-radius: 8px; box-shadow: var(--shadow); font-size: .875rem; pointer-events: none; transition: .2s; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
