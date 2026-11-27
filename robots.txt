@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dheeraj-6.github.io/cueminta/sitemap.xml
