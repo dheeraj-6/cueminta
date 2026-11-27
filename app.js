@@ -101,15 +101,6 @@ $("#load-form").addEventListener("submit", (event) => {
 
 urlInput.addEventListener("paste", () => setTimeout(() => loadStream(false), 0));
 
-$("#mark-controls-toggle").addEventListener("click", () => {
-  const button = $("#mark-controls-toggle");
-  const controls = $("#mark-controls");
-  const open = button.getAttribute("aria-expanded") !== "true";
-  button.setAttribute("aria-expanded", String(open));
-  controls.hidden = !open;
-  $("#mark-drawer").classList.toggle("is-open", open);
-});
-
 function showError(message) { $("#url-error").textContent = message; }
 function getTime() { return playerReady ? Math.max(0, Math.floor(player.getCurrentTime() || 0)) : 0; }
 function formatTime(seconds) {
@@ -133,7 +124,7 @@ function startClock() {
   timer = setInterval(() => { $("#current-time").textContent = formatTime(getTime()); }, 500);
 }
 
-document.querySelectorAll(".preset").forEach((button) => button.addEventListener("click", () => {
+document.querySelectorAll(".quick-range").forEach((button) => button.addEventListener("click", () => {
   if (!ensureReady()) return;
   const span = Number(button.dataset.minutes) * 60;
   const center = getTime();
@@ -176,11 +167,10 @@ function ensureReady() {
 }
 function updateManualUI() {
   const active = manualStart !== null;
-  $("#clip-toggle").textContent = active ? "End clip" : "Start clip";
+  $("#manual-title").textContent = active ? "End recording" : "Start recording";
   $("#clip-toggle").classList.toggle("recording", active);
   $("#clip-dot").classList.toggle("recording", active);
-  $("#manual-title").textContent = active ? `Started at ${formatTime(manualStart)}` : "Ready to capture";
-  $("#manual-copy").textContent = active ? "Play or seek, then end the clip" : "Start at the current playhead";
+  $("#manual-copy").textContent = active ? `Recording started at ${formatTime(manualStart)}. Play or seek, then end the recording.` : "Start recording at the current playhead";
 }
 
 function cloneClips(value = clips) { return JSON.parse(JSON.stringify(value)); }

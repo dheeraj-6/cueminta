@@ -79,33 +79,26 @@
 
         <section id="workspace" class="workspace" hidden>
           <div class="player-panel">
-            <div class="player-wrap">
-              <div class="video-frame"><div id="player"></div></div>
-              <div id="mark-drawer" class="mark-drawer">
-                <button id="mark-controls-toggle" class="mark-drawer-toggle" type="button" aria-expanded="false" aria-controls="mark-controls">
-                  <span class="mark-plus">+</span><span>Mark this section</span><span class="drawer-hint">Quick or custom range</span><span class="drawer-chevron" aria-hidden="true"></span>
-                </button>
-                <div id="mark-controls" class="mark-controls" hidden>
-                  <div class="overlay-presets" aria-label="Quick timestamp ranges">
-                    <button class="preset" data-minutes="1"><span>± 1 min</span><small>2 min total</small></button>
-                    <button class="preset" data-minutes="3"><span>± 3 min</span><small>6 min total</small></button>
-                    <button class="preset" data-minutes="5"><span>± 5 min</span><small>10 min total</small></button>
-                  </div>
-                  <div class="custom-range" aria-labelledby="custom-range-title">
-                    <strong id="custom-range-title">Custom</strong>
+            <div class="player-wrap"><div class="video-frame"><div id="player"></div></div></div>
+            <div class="now-playing">
+              <div class="position-block"><span class="micro-label">CURRENT POSITION</span><strong id="current-time">00:00:00</strong></div>
+              <div class="mark-bar" aria-label="Timestamp controls">
+                <button id="mark-now" class="mark-now-button" type="button"><span>+</span> Mark moment</button>
+                <button class="quick-range" data-minutes="1" type="button" aria-label="Mark one minute before and after">+1</button>
+                <button class="quick-range" data-minutes="3" type="button" aria-label="Mark three minutes before and after">+3</button>
+                <button class="quick-range" data-minutes="5" type="button" aria-label="Mark five minutes before and after">+5</button>
+                <details class="custom-menu">
+                  <summary>Custom range</summary>
+                  <div class="custom-popover" aria-labelledby="custom-range-title">
+                    <strong id="custom-range-title">Custom range</strong>
                     <label>Before <span><input id="custom-before" type="number" min="0" max="120" step="0.5" value="1" inputmode="decimal" /> min</span></label>
                     <label>After <span><input id="custom-after" type="number" min="0" max="120" step="0.5" value="1" inputmode="decimal" /> min</span></label>
-                    <button id="add-custom" class="secondary" type="button">Add range</button>
+                    <button id="add-custom" class="primary" type="button">Add range</button>
                   </div>
-                  <div class="overlay-precise">
-                    <div class="manual-status"><span id="clip-dot" class="clip-dot"></span><div><strong id="manual-title">Ready to capture</strong><small id="manual-copy">Start at the current playhead</small></div></div>
-                    <div class="precise-actions"><button id="mark-now" class="secondary" type="button">Single timestamp</button><button id="clip-toggle" class="clip-button" type="button">Start clip</button></div>
-                  </div>
-                </div>
+                </details>
+                <button id="clip-toggle" class="record-button" type="button"><span id="clip-dot" class="clip-dot"></span><span id="manual-title">Start recording</span></button>
+                <span id="manual-copy" class="sr-only">Start at the current playhead</span>
               </div>
-            </div>
-            <div class="now-playing">
-              <div><span class="micro-label">CURRENT POSITION</span><strong id="current-time">00:00:00</strong></div>
               <span id="player-state" class="state">Ready</span>
             </div>
           </div>
