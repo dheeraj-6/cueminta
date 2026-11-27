@@ -7,12 +7,18 @@ let manualStart = null;
 let timer = null;
 const CLIPS_STORAGE_KEY = "cueminta-clips";
 const legacyClips = localStorage.getItem("streamscribe-clips");
-let clips = JSON.parse(localStorage.getItem(CLIPS_STORAGE_KEY) || legacyClips || "[]");
+function readSavedClips() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CLIPS_STORAGE_KEY) || legacyClips || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch (_) { return []; }
+}
+let clips = readSavedClips();
 const undoStack = [];
 
-if (!localStorage.getItem(CLIPS_STORAGE_KEY) && legacyClips) {
-  localStorage.setItem(CLIPS_STORAGE_KEY, legacyClips);
-}
+try {
+  if (!localStorage.getItem(CLIPS_STORAGE_KEY) && legacyClips) localStorage.setItem(CLIPS_STORAGE_KEY, legacyClips);
+} catch (_) { /* The app still works when private browsing blocks storage. */ }
 
 const $ = (selector) => document.querySelector(selector);
 const workspace = $("#workspace");
@@ -97,6 +103,7 @@ function parseTime(value) {
   if (/^\d+(\.\d+)?$/.test(text)) return Math.max(0, Math.floor(Number(text)));
   const parts = text.split(":").map(Number);
   if (parts.some((part) => !Number.isFinite(part) || part < 0) || parts.length < 2 || parts.length > 3) return null;
+  if (parts[parts.length - 1] >= 60 || (parts.length === 3 && parts[1] >= 60)) return null;
   if (parts.length === 2) return Math.floor(parts[0] * 60 + parts[1]);
   return Math.floor(parts[0] * 3600 + parts[1] * 60 + parts[2]);
 }
@@ -116,7 +123,7 @@ $("#add-custom").addEventListener("click", () => {
   if (!ensureReady()) return;
   const before = Number($("#custom-before").value);
   const after = Number($("#custom-after").value);
-  if (!Number.isFinite(before) || !Number.isFinite(after) || before < 0 || after < 0 || before + after <= 0) return toast("Enter a valid custom range.");
+  if (!Number.isFinite(before) || !Number.isFinite(after) || before < 0 || after < 0 || before > 120 || after > 120 || before + after <= 0) return toast("Enter a range from 0 to 120 minutes.");
   const center = getTime();
   addClip(Math.max(0, center - before * 60), center + after * 60, `Moment at ${formatTime(center)}`, `${before} min before · ${after} min after`);
 });
@@ -160,7 +167,7 @@ function recordUndo() {
   undoStack.push(cloneClips());
   if (undoStack.length > 30) undoStack.shift();
 }
-function uniqueId() { return crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`; }
+function uniqueId() { return globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`; }
 function isDuplicate(start, end, videoId, excludeId = null, collection = clips) {
   return collection.some((clip) => {
     if (clip.id === excludeId || (videoId && clip.videoId && clip.videoId !== videoId)) return false;
@@ -180,7 +187,8 @@ function addClip(start, end, title, type) {
   toast("Timestamp added");
 }
 function saveAndRender() {
-  localStorage.setItem(CLIPS_STORAGE_KEY, JSON.stringify(clips));
+  try { localStorage.setItem(CLIPS_STORAGE_KEY, JSON.stringify(clips)); }
+  catch (_) { toast("Browser storage is full. Download a backup before adding more."); }
   renderClips();
 }
 function clipText(clip) {
@@ -252,9 +260,21 @@ function escapeHtml(value) {
 }
 async function copy(text) {
   try {
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
     await navigator.clipboard.writeText(text);
     toast("Copied to clipboard");
-  } catch (_) { toast("Copy was blocked by this browser."); }
+  } catch (_) {
+    const fallback = document.createElement("textarea");
+    fallback.value = text;
+    fallback.setAttribute("readonly", "");
+    fallback.style.position = "fixed";
+    fallback.style.opacity = "0";
+    document.body.appendChild(fallback);
+    fallback.select();
+    const copied = document.execCommand("copy");
+    fallback.remove();
+    toast(copied ? "Copied to clipboard" : "Select and copy the timestamp text manually.");
+  }
 }
 
 function csvQuote(value) { return `"${String(value ?? "").replaceAll('"', '""')}"`; }
@@ -279,7 +299,8 @@ $("#share-all").addEventListener("click", async () => {
   } else copy(text);
 });
 $("#whatsapp").addEventListener("click", () => {
-  window.open(`https://wa.me/?text=${encodeURIComponent(formattedLog())}`, "_blank", "noopener,noreferrer");
+  const opened = window.open(`https://wa.me/?text=${encodeURIComponent(formattedLog())}`, "_blank", "noopener,noreferrer");
+  if (!opened) toast("Allow pop-ups to open WhatsApp.");
 });
 $("#download-file").addEventListener("click", () => {
   const format = $("#export-format").value;
@@ -289,7 +310,7 @@ $("#download-file").addEventListener("click", () => {
   link.href = URL.createObjectURL(blob);
   link.download = `cueminta-timestamps.${config[0]}`;
   link.click();
-  URL.revokeObjectURL(link.href);
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
 $("#clear-all").addEventListener("click", () => {
   if (!confirm("Clear every saved timestamp?")) return;
@@ -340,7 +361,9 @@ $("#import-file").addEventListener("click", () => $("#file-input").click());
 $("#file-input").addEventListener("change", async (event) => {
   const file = event.target.files[0];
   if (!file) return;
+  event.target.value = "";
   try {
+    if (file.size > 5 * 1024 * 1024) throw new Error("File is too large");
     const text = await file.text();
     const raw = file.name.toLowerCase().endsWith(".json") ? JSON.parse(text) : parseCsv(text);
     const entries = Array.isArray(raw) ? raw : raw.clips;
@@ -356,7 +379,6 @@ $("#file-input").addEventListener("change", async (event) => {
     saveAndRender();
     toast(`${imported.length} ${imported.length === 1 ? "timestamp" : "timestamps"} imported`);
   } catch (_) { toast("Import a CueMinta JSON backup or CSV file."); }
-  event.target.value = "";
 });
 
 function parseEmailAddresses(value) { return value.split(/[,;]/).map((address) => address.trim()).filter(Boolean); }

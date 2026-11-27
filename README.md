@@ -13,3 +13,12 @@ python -m http.server 8000
 Then visit `http://localhost:8000`.
 
 Timestamp data is stored locally in the browser. The app uses the YouTube IFrame Player API and does not download or edit video.
+
+## Test
+
+With Node.js installed, run:
+
+```powershell
+node --check app.js
+node tests/app.test.cjs
+```
