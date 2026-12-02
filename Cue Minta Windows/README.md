@@ -4,9 +4,9 @@ CueMinta Studio is a free portable Windows 11 x64 editor and livestream marker b
 
 ## Download and open
 
-[Download the portable Windows ZIP](https://github.com/dheeraj-6/cueminta/releases/latest/download/CueMinta-Studio-Windows-x64.zip) · [SHA-256 checksums](https://github.com/dheeraj-6/cueminta/releases/latest/download/SHA256SUMS.txt) · [v0.1.0 beta release notes](https://github.com/dheeraj-6/cueminta/releases/tag/v0.1.0)
+[Download the portable Windows ZIP](https://github.com/dheeraj-6/cueminta/releases/latest/download/CueMinta-Studio-Windows-x64.zip) · [SHA-256 checksums](https://github.com/dheeraj-6/cueminta/releases/latest/download/SHA256SUMS.txt) · [v0.1.1 beta release notes](https://github.com/dheeraj-6/cueminta/releases/tag/v0.1.1)
 
-The v0.1.0 public beta is unsigned. Clean Windows 11 testing with Smart App Control enabled is pending. Keep Windows protections enabled.
+The v0.1.1 public beta is unsigned. Clean Windows 11 testing with Smart App Control enabled is pending. Keep Windows protections enabled.
 
 1. Download **CueMinta-Studio-Windows-x64.zip** and **SHA256SUMS.txt** from the same release.
 2. Verify the checksum and use **Extract All** to extract the entire ZIP.
@@ -20,11 +20,12 @@ Windows 11 x64 on a 64-bit Intel or AMD PC with Microsoft Edge WebView2 Evergree
 
 ## FFmpeg setup
 
-1. Download the Windows **release essentials ZIP** from [Gyan’s FFmpeg builds](https://www.gyan.dev/ffmpeg/builds/).
-2. Extract the whole archive. Open its **bin** folder and confirm it contains **ffmpeg.exe** and **ffprobe.exe**.
-3. Select that **bin** folder in CueMinta’s first-launch setup. CueMinta tests the tools and remembers the selected folder. To retest or change it, open **Settings → FFmpeg**.
+1. Open CueMinta Studio. If first-launch setup appears, click **Download FFmpeg**.
+2. Wait while CueMinta downloads the verified Windows Essentials build from Gyan and prepares FFmpeg and FFprobe in local app data. Clip Studio becomes available after the compatibility check.
+3. Use **Check again** to detect existing compatible tools or **Choose folder** to select the **bin** folder of a compatible build. To reopen setup later, go to **Settings → FFmpeg → Setup guide**.
 
-CueMinta can detect existing compatible tools. If you skip setup, **Live Marker** is still available. [Web Marker in your browser](https://dheeraj-6.github.io/cueminta/#web-marker) also works without FFmpeg.
+Live Marker is available before setup. [Web Marker in your browser](https://dheeraj-6.github.io/cueminta/#web-marker) also works without FFmpeg.
+
 
 ## Create and manage clips
 

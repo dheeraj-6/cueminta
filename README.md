@@ -9,7 +9,7 @@ Free, open-source AI clipping software for Windows from **DHRJ Works**. Find pro
 [![Desktop build](https://github.com/dheeraj-6/cueminta/actions/workflows/windows-candidate.yml/badge.svg)](https://github.com/dheeraj-6/cueminta/actions/workflows/windows-candidate.yml)
 [![Desktop license GPL-3.0-only](https://img.shields.io/badge/Desktop%20license-GPL--3.0--only-b51b40)](Cue%20Minta%20Source%20Code/LICENSE.txt)
 
-The v0.1.0 public beta is unsigned. Clean Windows 11 testing with Smart App Control enabled is pending. Keep Windows protections enabled. [Release notes](https://github.com/dheeraj-6/cueminta/releases/tag/v0.1.0)
+The v0.1.1 public beta is unsigned. Clean Windows 11 testing with Smart App Control enabled is pending. Keep Windows protections enabled. [Release notes](https://github.com/dheeraj-6/cueminta/releases/tag/v0.1.1)
 
 ![Clip Studio with SuperTux gameplay, clip timeline and 9:16 output preview](Cue%20Minta%20Windows/screenshots/studio.png)
 
@@ -26,7 +26,7 @@ The v0.1.0 public beta is unsigned. Clean Windows 11 testing with Smart App Cont
 
 1. Download [CueMinta-Studio-Windows-x64.zip](https://github.com/dheeraj-6/cueminta/releases/latest/download/CueMinta-Studio-Windows-x64.zip) and verify it against [SHA256SUMS.txt](https://github.com/dheeraj-6/cueminta/releases/latest/download/SHA256SUMS.txt).
 2. Extract all files and open **CueMinta Studio.exe**.
-3. Follow the one-time FFmpeg setup. Extract a compatible FFmpeg build separately and select its **bin** folder with both executables.
+3. Click **Download FFmpeg** if setup appears. Studio verifies and prepares FFmpeg and FFprobe automatically.
 4. Choose **Live Marker** for a stream link or **Clip Studio** for a local recording.
 
 **Requirements** · Windows 11 x64, Microsoft Edge WebView2 Evergreen and storage for recordings and exports. Local media features need a compatible FFmpeg and FFprobe pair. A dedicated GPU is optional. The executable is unsigned. See the [Windows setup guide](Cue%20Minta%20Windows/README.md) for checksums and security guidance.

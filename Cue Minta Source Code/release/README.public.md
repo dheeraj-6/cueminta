@@ -8,6 +8,6 @@ Free portable Windows 11 x64 software by **DHRJ Works**.
 4. Complete the one-time FFmpeg setup.
 5. Start using CueMinta Studio.
 
-If setup appears, download the Windows **release essentials ZIP** from [Gyan](https://www.gyan.dev/ffmpeg/builds/), extract it, and choose the `bin` folder containing both FFmpeg executables. The same setup is in **Settings → FFmpeg**. Live Marker works before local editing is set up.
+If setup appears, click **Download FFmpeg**. CueMinta downloads, verifies and configures FFmpeg and FFprobe in local app data. Use **Check again** to detect an existing installation or **Choose folder** to select your own build. Live Marker is available before setup.
 
 Compare the ZIP with [SHA256SUMS.txt](https://github.com/dheeraj-6/cueminta/releases/latest/download/SHA256SUMS.txt). The app is unsigned and Windows may warn or block it. Keep Windows protections enabled.
