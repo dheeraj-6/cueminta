@@ -2,6 +2,8 @@
 
 CueMinta Studio is a portable Windows desktop app from **DHRJ Works**. See the [Windows user guide](../Cue%20Minta%20Windows/README.md) to run the app and configure an external copy of FFmpeg.
 
+[Download the public Windows ZIP](https://github.com/dheeraj-6/cueminta/releases/latest/download/CueMinta-Studio-Windows-x64.zip) or see the build instructions below.
+
 ## Architecture
 
 | Path | Runtime or development role |

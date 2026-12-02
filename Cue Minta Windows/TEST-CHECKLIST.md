@@ -1,6 +1,6 @@
 # Clean Windows 11 portable verification
 
-Use a clean Windows 11 x64 PC or VM with normal protections. Test the exact draft ZIP over HTTPS.
+Use a clean Windows 11 x64 PC or VM with normal protections. Test the exact [public v0.1.0 beta ZIP](https://github.com/dheeraj-6/cueminta/releases/tag/v0.1.0) over HTTPS, including a configuration with Smart App Control enabled.
 
 1. Compare SHA-256, scan with Defender, extract all files with Windows Explorer, and open **CueMinta Studio.exe**. Record SmartScreen and Smart App Control outcomes.
 2. Start without FFmpeg and continue with Live Marker. Choose the separately installed FFmpeg bin folder. Restart and confirm it is remembered.

@@ -14,7 +14,10 @@
         credentials: "omit",
         cache: "no-cache"
       });
-      if (response.status === 404) return;
+      if (response.status === 404) {
+        status.textContent = "No public Windows ZIP is available. See GitHub Releases below.";
+        return;
+      }
       if (!response.ok) throw new Error("Release service unavailable");
       const release = await response.json();
       if (release?.draft !== false || release.prerelease !== false ||
@@ -30,7 +33,8 @@
 
       download.href = releases + "/latest/download/" + zip.name;
       download.removeAttribute("aria-disabled");
-      meta.textContent = release.tag_name + " \u00b7 " + (zip.size / (1024 * 1024)).toFixed(1) + " MiB";
+      const beta = typeof release.name === "string" && /\bbeta\b/i.test(release.name);
+      meta.textContent = release.tag_name + (beta ? " public beta" : "") + " \u00b7 " + (zip.size / (1024 * 1024)).toFixed(1) + " MiB";
       notes.href = releases + "/tag/" + release.tag_name;
       checksum.href = sums.browser_download_url;
       checksum.hidden = false;

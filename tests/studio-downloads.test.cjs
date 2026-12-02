@@ -47,6 +47,13 @@ test("a public release with both ZIP and checksums enables direct download", asy
   assert.equal(page.checksum.href, sums.browser_download_url);
 });
 
+test("a published beta on the latest-release feed enables the direct ZIP", async () => {
+  const page = await setup(response({ ...publicRelease, name: "CueMinta Studio v0.1.0 Public Beta" }));
+  assert.equal(page.button.href, releases + "/latest/download/" + zip.name);
+  assert.equal(page.button.disabled, false);
+  assert.equal(page.meta.textContent, "v0.1.0 public beta \u00b7 2.0 MiB");
+});
+
 test("drafts, prereleases and unverified assets leave downloads disabled", async () => {
   for (const reply of [
     { ok: false, status: 404 },

@@ -1,8 +1,10 @@
-# CueMinta Studio v0.1.0 release notes
+# CueMinta Studio v0.1.0 public beta
 
-The first Windows 11 x64 portable ZIP from DHRJ Works is awaiting clean Windows verification. Public availability will be listed in [GitHub Releases](https://github.com/dheeraj-6/cueminta/releases) and on the [official download page](https://dheeraj-6.github.io/cueminta/#windows-studio).
+[Download the Windows 11 x64 portable ZIP](https://github.com/dheeraj-6/cueminta/releases/latest/download/CueMinta-Studio-Windows-x64.zip) · [SHA-256 checksums](https://github.com/dheeraj-6/cueminta/releases/latest/download/SHA256SUMS.txt) · [GitHub release](https://github.com/dheeraj-6/cueminta/releases/tag/v0.1.0)
 
-## What’s in the candidate
+The v0.1.0 public beta is unsigned. Clean Windows 11 testing with Smart App Control enabled is pending. Keep Windows protections enabled.
+
+## What the beta includes
 
 - Mark YouTube livestreams and replays with Live Marker or Mini, and capture OBS recording timestamps from Studio, a browser dock or a paired phone.
 - Discover audio-based highlight candidates locally with Smart Scan. Review the suggested ranges before creating clip drafts.
@@ -10,6 +12,6 @@ The first Windows 11 x64 portable ZIP from DHRJ Works is awaiting clean Windows 
 - Configure FFmpeg and FFprobe independently. The desktop app starts both tools directly for exports.
 - Verify portable updates by SHA-256 and extract them into a fresh folder.
 
-The draft contains the portable ZIP, SHA-256 manifest and third-party notices. Edge download and Explorer extraction were verified. A clean Windows launch and export from the browser-downloaded ZIP remain pending. The executable is unsigned.
+The exact ZIP was downloaded through Edge and verified by SHA-256. The Explorer-extracted executable ran with Mark of the Web intact and exported an H.264 clip with external FFmpeg on Windows 11. Smart App Control was already off on that test PC.
 
 [Windows setup and security](README.md) · [Feature handbook](FEATURES.md) · [Clean Windows verification checklist](TEST-CHECKLIST.md)

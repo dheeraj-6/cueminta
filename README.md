@@ -4,12 +4,12 @@
 
 Free, open-source AI clipping software for Windows from **DHRJ Works**. Find promising moments in local recordings, mark livestreams, edit gameplay and facecam, and export clips for Shorts, TikTok and Reels. No watermarks, subscriptions, advertisements or required accounts.
 
-**[Download for Windows](https://dheeraj-6.github.io/cueminta/#windows-studio)** · [Official website](https://dheeraj-6.github.io/cueminta/) · [Open CueMinta Web Marker](https://dheeraj-6.github.io/cueminta/#web-marker)
+**[Download for Windows](https://github.com/dheeraj-6/cueminta/releases/latest/download/CueMinta-Studio-Windows-x64.zip)** · [Official website](https://dheeraj-6.github.io/cueminta/) · [Open CueMinta Web Marker](https://dheeraj-6.github.io/cueminta/#web-marker)
 
 [![Desktop build](https://github.com/dheeraj-6/cueminta/actions/workflows/windows-candidate.yml/badge.svg)](https://github.com/dheeraj-6/cueminta/actions/workflows/windows-candidate.yml)
 [![Desktop license GPL-3.0-only](https://img.shields.io/badge/Desktop%20license-GPL--3.0--only-b51b40)](Cue%20Minta%20Source%20Code/LICENSE.txt)
 
-The first portable ZIP is awaiting Windows verification. Follow [GitHub Releases](https://github.com/dheeraj-6/cueminta/releases) for the latest public build.
+The v0.1.0 public beta is unsigned. Clean Windows 11 testing with Smart App Control enabled is pending. Keep Windows protections enabled. [Release notes](https://github.com/dheeraj-6/cueminta/releases/tag/v0.1.0)
 
 ![Clip Studio with SuperTux gameplay, clip timeline and 9:16 output preview](Cue%20Minta%20Windows/screenshots/studio.png)
 
@@ -24,7 +24,7 @@ The first portable ZIP is awaiting Windows verification. Follow [GitHub Releases
 
 ## Quick start
 
-1. Once available, download **CueMinta-Studio-Windows-x64.zip** and its checksum from [GitHub Releases](https://github.com/dheeraj-6/cueminta/releases).
+1. Download [CueMinta-Studio-Windows-x64.zip](https://github.com/dheeraj-6/cueminta/releases/latest/download/CueMinta-Studio-Windows-x64.zip) and verify it against [SHA256SUMS.txt](https://github.com/dheeraj-6/cueminta/releases/latest/download/SHA256SUMS.txt).
 2. Extract all files and open **CueMinta Studio.exe**.
 3. Follow the one-time FFmpeg setup. Extract a compatible FFmpeg build separately and select its **bin** folder with both executables.
 4. Choose **Live Marker** for a stream link or **Clip Studio** for a local recording.

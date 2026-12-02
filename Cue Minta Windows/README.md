@@ -4,7 +4,9 @@ CueMinta Studio is a free portable Windows 11 x64 editor and livestream marker b
 
 ## Download and open
 
-[Check the current download status](https://dheeraj-6.github.io/cueminta/#windows-studio) or visit [GitHub Releases](https://github.com/dheeraj-6/cueminta/releases). The direct ZIP link appears when a verified Windows release is public.
+[Download the portable Windows ZIP](https://github.com/dheeraj-6/cueminta/releases/latest/download/CueMinta-Studio-Windows-x64.zip) · [SHA-256 checksums](https://github.com/dheeraj-6/cueminta/releases/latest/download/SHA256SUMS.txt) · [v0.1.0 beta release notes](https://github.com/dheeraj-6/cueminta/releases/tag/v0.1.0)
+
+The v0.1.0 public beta is unsigned. Clean Windows 11 testing with Smart App Control enabled is pending. Keep Windows protections enabled.
 
 1. Download **CueMinta-Studio-Windows-x64.zip** and **SHA256SUMS.txt** from the same release.
 2. Verify the checksum and use **Extract All** to extract the entire ZIP.
@@ -58,6 +60,6 @@ Projects, settings and FFmpeg selection are stored under **%LOCALAPPDATA%\CueMin
 | YouTube player cannot load | Confirm the link is available and the video allows embedding. |
 | A manual GPU export fails | Try **Automatic** or **CPU**. Automatic tests compatibility and can retry on CPU. |
 | Export folder is missing or full | Choose an existing folder with available disk space. |
-| No public download is shown | Check [release availability](https://github.com/dheeraj-6/cueminta/releases) and [release notes](RELEASE-NOTES.md). |
+| Download fails | Open [GitHub Releases](https://github.com/dheeraj-6/cueminta/releases) and choose the portable ZIP from the release assets. |
 
 [FAQ](https://dheeraj-6.github.io/cueminta/faq.html) · [Privacy](https://dheeraj-6.github.io/cueminta/privacy.html) · [Report a problem](https://github.com/dheeraj-6/cueminta/issues)
