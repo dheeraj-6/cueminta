@@ -12,7 +12,7 @@ and notice files under `licenses` and `ui/smart-scan-models`.
 | YAMNet | Google YAMNet v1, [myDubber ONNX conversion](https://huggingface.co/mydubber-org/yamnet-onnx/tree/fc1697c7001385c7aead5a7411cf0474a4812a5d) | Apache-2.0. Copyright Google LLC. The ONNX conversion changes the model format. |
 | AudioSet class mapping | [Google AudioSet ontology](https://research.google.com/audioset/ontology/index.html) | CC BY 4.0. Class names and ontology by Google, included through the YAMNet class map. [License](https://creativecommons.org/licenses/by/4.0/). |
 | Silero VAD | [6.2.2](https://github.com/snakers4/silero-vad/tree/v6.2.2) | MIT. Copyright Silero Team. |
-| ONNX Runtime Web | [1.22.0](https://github.com/microsoft/onnxruntime/tree/v1.22.0) | MIT. Copyright Microsoft Corporation. See the bundled ONNX Runtime third-party notices, which also cover its WebAssembly build. |
+| ONNX Runtime Web | [1.22.0](https://registry.npmjs.org/onnxruntime-web/1.22.0) | MIT. Copyright Microsoft Corporation. See the bundled ONNX Runtime third-party notices, which also cover its WebAssembly build. |
 
 Build tooling is used to generate the application. The C# compiler, its NuGet
 package, and the WebView2 SDK development files are excluded from the portable ZIP.

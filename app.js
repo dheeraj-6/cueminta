@@ -1,4 +1,5 @@
 let player;
+let youtubeApiScript;
 let playerReady = false;
 let pendingVideoId = null;
 let currentVideoId = "";
@@ -27,6 +28,18 @@ const urlInput = $("#youtube-url");
 window.onYouTubeIframeAPIReady = () => {
   if (pendingVideoId) createPlayer(pendingVideoId);
 };
+
+function loadYouTubeApi() {
+  if (youtubeApiScript) return;
+  youtubeApiScript = document.createElement("script");
+  youtubeApiScript.src = "https://www.youtube.com/iframe_api";
+  youtubeApiScript.addEventListener("error", () => {
+    youtubeApiScript.remove();
+    youtubeApiScript = null;
+    showError("Could not connect to the YouTube player. Try loading the stream again.");
+  }, { once: true });
+  document.head.appendChild(youtubeApiScript);
+}
 
 function extractVideoId(value) {
   try {
@@ -91,6 +104,7 @@ function loadStream(reportInvalid = true) {
     workspace.hidden = false;
     workspace.scrollIntoView({ behavior: "smooth", block: "center" });
   } else if (window.YT?.Player) createPlayer(id);
+  else loadYouTubeApi();
   return true;
 }
 

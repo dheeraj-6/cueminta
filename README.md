@@ -52,6 +52,6 @@ Recordings, exports and Smart Scan inference stay on your computer. Embedded You
 
 Original desktop source is [GPL-3.0-only](Cue%20Minta%20Source%20Code/LICENSE.txt) for personal and commercial use under that license. Bundled dependencies retain their own terms. The website and Web Marker have no separate license grant in this repository. [Third-party notices](Cue%20Minta%20Source%20Code/release/THIRD-PARTY.md)
 
-[Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/dheeraj-6/cueminta/issues/new?template=bug-report.md) · [Report a security issue](SECURITY.md)
+[Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/dheeraj-6/cueminta/issues) · [Report a security issue](SECURITY.md)
 
 Developed by **DHRJ Works**.

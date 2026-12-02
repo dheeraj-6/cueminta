@@ -41,6 +41,7 @@ const presets = [1, 3, 5].map((minutes) => {
   return button;
 });
 const storage = new Map();
+const playerScripts = [];
 const context = vm.createContext({
   console,
   URL,
@@ -61,11 +62,13 @@ const context = vm.createContext({
     querySelector: (selector) => element(selector.replace(/^#/, "")),
     querySelectorAll: (selector) => selector === ".preset" ? presets : [],
     createElement: (tag) => { const created = new FakeElement(tag); created.type = tag; return created; },
+    head: { appendChild(script) { playerScripts.push(script); } },
     body: { appendChild() {} },
     execCommand: () => true
   }
 });
 context.window = context;
+context.location = { hostname: "dheeraj-6.github.io" };
 context.window.open = () => ({});
 context.URL.createObjectURL = () => "blob:test";
 context.URL.revokeObjectURL = () => {};
@@ -80,6 +83,25 @@ assert.equal(run('parseTime("00:61")'), null);
 assert.equal(run('parseTime("bad")'), null);
 assert.equal(run('extractVideoId("https://youtu.be/abc123")'), "abc123");
 assert.equal(run('extractVideoId("https://notyoutube.com/watch?v=bad")'), null);
+
+assert.equal(playerScripts.length, 0, "The player script must wait for a link");
+element("youtube-url").value = "not a valid URL";
+assert.equal(run("loadStream()"), false);
+assert.equal(playerScripts.length, 0);
+element("youtube-url").value = "https://youtu.be/firstVideo";
+assert.equal(run("loadStream()"), true);
+element("youtube-url").value = "https://youtu.be/secondVideo";
+assert.equal(run("loadStream()"), true);
+assert.equal(playerScripts.length, 1, "Concurrent loads must share the script");
+assert.equal(playerScripts[0].src, "https://www.youtube.com/iframe_api");
+playerScripts[0].listeners.error();
+assert.match(element("url-error").textContent, /Try loading/);
+assert.equal(run("loadStream()"), true);
+assert.equal(playerScripts.length, 2, "The user can retry a failed script load");
+let loadedVideo;
+context.YT = { Player: function (_target, options) { loadedVideo = options.videoId; } };
+context.onYouTubeIframeAPIReady();
+assert.equal(loadedVideo, "secondVideo");
 
 run('clips=[]; undoStack.length=0; currentVideoId="video-a"; currentVideoUrl="https://www.youtube.com/watch?v=video-a"');
 run('addClip(60, 120, "Opening", "Test")');
