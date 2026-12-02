@@ -11,7 +11,7 @@ The v0.1.1 public beta is unsigned. Clean Windows 11 testing with Smart App Cont
 1. Download **CueMinta-Studio-Windows-x64.zip** and **SHA256SUMS.txt** from the same release.
 2. Verify the checksum and use **Extract All** to extract the entire ZIP.
 3. Open **CueMinta Studio.exe** from the extracted folder, with all its companion files beside it. The app is portable and opens without an installation wizard.
-4. Follow the one-time FFmpeg setup for local editing, Smart Scan and exports.
+4. Click **Download FFmpeg** when setup appears. Wait for the compatibility check to finish.
 5. Open **Live Marker** or **Clip Studio** to get started.
 
 ## System requirements
@@ -21,11 +21,10 @@ Windows 11 x64 on a 64-bit Intel or AMD PC with Microsoft Edge WebView2 Evergree
 ## FFmpeg setup
 
 1. Open CueMinta Studio. If first-launch setup appears, click **Download FFmpeg**.
-2. Wait while CueMinta downloads the verified Windows Essentials build from Gyan and prepares FFmpeg and FFprobe in local app data. Clip Studio becomes available after the compatibility check.
+2. Wait while CueMinta downloads the Windows Essentials build from Gyan, verifies the ZIP, and puts FFmpeg and FFprobe in **%LOCALAPPDATA%\CueMinta Studio\FFmpeg**. Clip Studio becomes available after the compatibility check.
 3. Use **Check again** to detect existing compatible tools or **Choose folder** to select the **bin** folder of a compatible build. To reopen setup later, go to **Settings → FFmpeg → Setup guide**.
 
 Live Marker is available before setup. [Web Marker in your browser](https://dheeraj-6.github.io/cueminta/#web-marker) also works without FFmpeg.
-
 
 ## Create and manage clips
 
@@ -57,10 +56,11 @@ Projects, settings and FFmpeg selection are stored under **%LOCALAPPDATA%\CueMin
 
 | Problem | What to check |
 | --- | --- |
-| Clip Studio says FFmpeg is unavailable | Choose the folder with both executables and retest in Settings. |
+| Clip Studio says FFmpeg is unavailable | Open **Settings → FFmpeg → Setup guide**. Select **Download FFmpeg** or use **Check again** if the tools are already installed. |
 | YouTube player cannot load | Confirm the link is available and the video allows embedding. |
 | A manual GPU export fails | Try **Automatic** or **CPU**. Automatic tests compatibility and can retry on CPU. |
 | Export folder is missing or full | Choose an existing folder with available disk space. |
-| Download fails | Open [GitHub Releases](https://github.com/dheeraj-6/cueminta/releases) and choose the portable ZIP from the release assets. |
+| FFmpeg download fails | Retry in setup, or extract the [Gyan Essentials ZIP](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip) and use **Choose folder** to select its **bin** folder. |
+| CueMinta ZIP download fails | Open [GitHub Releases](https://github.com/dheeraj-6/cueminta/releases) and choose the portable ZIP from the release assets. |
 
 [FAQ](https://dheeraj-6.github.io/cueminta/faq.html) · [Privacy](https://dheeraj-6.github.io/cueminta/privacy.html) · [Report a problem](https://github.com/dheeraj-6/cueminta/issues)
