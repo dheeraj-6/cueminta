@@ -22,6 +22,7 @@ if (Test-Path -LiteralPath $root) {
 $cachePath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Cache)
 New-Item -ItemType Directory -Force -Path $cachePath | Out-Null
 $assets = Get-Content (Join-Path $PSScriptRoot 'release\dependencies.json') -Raw | ConvertFrom-Json
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 function Open-Dependency($asset) {
     $path = Join-Path $cachePath $asset.archive
@@ -77,6 +78,7 @@ $code = $code.Replace('Repository = "dheeraj-6/cueminta"', ('Repository = "' + $
 $licenses = Join-Path $app 'licenses'
 New-Item -ItemType Directory -Path $licenses -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LICENSE.txt') -Destination $app
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'INSTALL.md') -Destination (Join-Path $app 'START-HERE.md')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'release\THIRD-PARTY.md') -Destination $licenses
 Copy-Item -LiteralPath (Join-Path $inputs 'webview\LICENSE.txt') -Destination (Join-Path $licenses 'WebView2-LICENSE.txt')
 Copy-Item -LiteralPath (Join-Path $inputs 'webview\NOTICE.txt') -Destination (Join-Path $licenses 'WebView2-NOTICE.txt')

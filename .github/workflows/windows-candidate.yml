@@ -1,6 +1,12 @@
 name: Windows candidate
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Cue Minta Source Code/**'
+      - 'tests/**'
+      - '.github/workflows/windows-candidate.yml'
   pull_request:
     paths:
       - 'Cue Minta Source Code/**'
@@ -19,4 +25,4 @@ jobs:
         working-directory: 'Cue Minta Source Code'
         run: .\Build-Release.ps1 -Version 0.1.0 -Candidate
       - name: Test Web Marker
-        run: node --test tests/app.test.cjs
+        run: node --test tests/app.test.cjs tests/studio-downloads.test.cjs

@@ -153,3 +153,5 @@ The screenshots show the app running in an isolated session with a generated rec
 ### Settings
 
 ![Settings](screenshots/settings.png)
+
+[Screenshot credits](screenshots/README.md)

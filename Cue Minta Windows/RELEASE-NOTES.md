@@ -8,3 +8,5 @@ The first Windows release by DHRJ Works is a portable ZIP. CueMinta Studio.exe i
 - Download and verify portable updates from Settings, then extract to a fresh folder.
 
 See the [Windows guide](README.md) and [clean Windows checklist](TEST-CHECKLIST.md).
+
+The release candidate uses direct FFmpeg and FFprobe processes for exports. Browser download, extraction and launch on clean Windows remain release checks.

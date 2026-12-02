@@ -42,7 +42,7 @@ $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $core=Join-Path $test 'Microsoft.Web.WebView2.Core.dll'
 $qr=Join-Path $test 'QRCoder.dll'
 $forms=Join-Path $test 'Microsoft.Web.WebView2.WinForms.dll'
-& $csc /nologo /target:winexe /platform:x64 "/out:$exe" "/reference:$core" "/reference:$forms" "/reference:$qr" /reference:System.Security.dll /reference:Microsoft.VisualBasic.dll /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll $file (Join-Path (Get-Location) 'ReleaseInfo.cs') (Join-Path (Get-Location) 'StudioUpdates.cs') (Join-Path (Get-Location) 'StudioChrome.cs') (Join-Path (Get-Location) 'ObsConnection.cs') (Join-Path (Get-Location) 'PhoneRemote.cs') (Join-Path (Get-Location) 'SmartScanMedia.cs') (Join-Path (Get-Location) 'StudioMedia.cs') (Join-Path (Get-Location) 'StudioEditTools.cs') (Join-Path (Get-Location) 'tests\IntegrationChecks.cs')
+& $csc /nologo /target:winexe /platform:x64 "/out:$exe" "/reference:$core" "/reference:$forms" "/reference:$qr" /reference:System.Security.dll /reference:Microsoft.VisualBasic.dll /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll $file (Join-Path (Get-Location) 'ReleaseInfo.cs') (Join-Path (Get-Location) 'StudioUpdates.cs') (Join-Path (Get-Location) 'StudioChrome.cs') (Join-Path (Get-Location) 'ObsConnection.cs') (Join-Path (Get-Location) 'PhoneRemote.cs') (Join-Path (Get-Location) 'SmartScanMedia.cs') (Join-Path (Get-Location) 'StudioMedia.cs') (Join-Path (Get-Location) 'StudioEditTools.cs') (Join-Path (Get-Location) 'StudioRender.cs') (Join-Path (Get-Location) 'tests\IntegrationChecks.cs')
 if($LASTEXITCODE){throw 'Smoke-test compilation failed'}
 $rollbackExe=Join-Path $test 'InstallerRollbackCheck.exe'
 & $csc /nologo /main:InstallerRollbackCheck "/out:$rollbackExe" /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Windows.Forms.dll (Join-Path (Get-Location) 'ReleaseInfo.cs') (Join-Path (Get-Location) 'Setup-Studio.cs') (Join-Path (Get-Location) 'Uninstall-Studio.cs') (Join-Path (Get-Location) 'tests\InstallerRollbackCheck.cs')
@@ -55,6 +55,11 @@ $releaseCheck=Join-Path $test 'ReleaseChecks.exe'
 if($LASTEXITCODE){throw 'Release checks did not compile.'}
 & $releaseCheck
 if($LASTEXITCODE){throw 'Release checks failed.'}
+$nativeCheck = Join-Path $test 'NativeRenderChecks.exe'
+& $csc /nologo /platform:x64 "/out:$nativeCheck" /reference:System.Web.Extensions.dll /reference:Microsoft.VisualBasic.dll 'StudioRender.cs' 'tests\NativeRenderChecks.cs'
+if ($LASTEXITCODE) { throw 'Native renderer tests did not compile.' }
+& $nativeCheck (Join-Path $ToolsDirectory 'ffmpeg.exe') (Join-Path $ToolsDirectory 'ffprobe.exe') (Join-Path $test 'native-render')
+if ($LASTEXITCODE) { throw 'Native renderer tests failed.' }
 $fixture=Join-Path $test 'fixture.mkv'
 $ffmpeg=Join-Path $ToolsDirectory 'ffmpeg.exe'
 $ffprobe=Join-Path $ToolsDirectory 'ffprobe.exe'
@@ -71,6 +76,7 @@ try {
 & $ffmpeg -v error -f lavfi -i 'color=blue:size=320x180:rate=25' -i $scanSpeech -map 0:v -map 1:a -af 'adelay=2000,apad' -t 20 -threads:v 1 -c:v libvpx -pix_fmt yuv420p -deadline realtime -cpu-used 8 -c:a libopus $scanFixture
 if($LASTEXITCODE){throw 'Could not create speech fixture for Smart Scan.'}
 
+Copy-Item -LiteralPath 'Encoders.ps1','Export-CueMintaClip.ps1','Sequence-CueMinta.ps1' -Destination $test
 . (Join-Path $test 'Encoders.ps1')
 if ((Get-CueMintaProbeRate ([pscustomobject]@{avg_frame_rate='60000/2002';r_frame_rate='30/1'})) -ne '30000/1001') { throw 'The encoder probe did not preserve source frame rate.' }
 if (-not (Test-CueMintaEncoder $ffmpeg Cpu 2160 3840 '24/1')) { throw 'CPU failed its vertical 4K probe.' }

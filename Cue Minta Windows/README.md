@@ -18,11 +18,19 @@ If setup appears, download the Windows **release essentials ZIP** from [Gyan](ht
 
 ## Windows security and checksums
 
-CueMinta Studio.exe is unsigned. SmartScreen may warn, and Smart App Control or organizational policy may block it. Keep Windows protections enabled. Compare the ZIP’s SHA-256 with **SHA256SUMS.txt** from the same release. [Microsoft SmartScreen guidance](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)
+CueMinta Studio.exe is unsigned. Download only from the [official releases](https://github.com/dheeraj-6/cueminta/releases) and compare the ZIP to SHA256SUMS.txt from the same release. Keep Windows protections enabled.
+
+- SmartScreen evaluates download and app reputation. Windows may warn about an unfamiliar executable. [Microsoft SmartScreen guidance](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)
+- Smart App Control can block an unsigned app when it cannot verify its reputation. View its status under Windows Security > App & browser control > Smart App Control settings. Recent updates can allow re-enabling it. Availability varies by configuration and returning to Evaluation can require resetting or reinstalling Windows. A trusted signed release may be necessary if your PC blocks this build. [Microsoft Smart App Control FAQ](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
+- Defender Antivirus scans files for threats. A clean scan or a matching checksum does not establish Windows trust. [Microsoft Windows Security guidance](https://support.microsoft.com/en-us/windows/security/windows-security/app-browser-control-in-the-windows-security-app)
+
+To check the downloaded ZIP in PowerShell, run:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\CueMinta-Studio-Windows-x64.zip
 ```
+
+The current source starts FFmpeg and FFprobe directly for exports. Earlier test builds used an unsigned PowerShell script that could be blocked after a browser download. Developer build scripts are still subject to PowerShell policy.
 
 ## Update or remove CueMinta Studio
 

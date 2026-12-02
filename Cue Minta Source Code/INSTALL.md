@@ -8,4 +8,4 @@
 
 If setup appears, download the Windows **release essentials ZIP** from [Gyan](https://www.gyan.dev/ffmpeg/builds/), extract it, and choose the `bin` folder containing both FFmpeg executables. The same setup is in **Settings → FFmpeg**. Live Marker works before local editing is set up.
 
-Keep companion files beside the executable. The app is unsigned and Windows may warn or block it. See the [Windows guide](../Cue%20Minta%20Windows/README.md) for checksums, security, and updates.
+Keep companion files beside the executable. The app is unsigned and Windows may warn or block it. See the [Windows guide](https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/README.md) for checksums, security, and updates.

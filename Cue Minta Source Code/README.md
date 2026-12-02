@@ -58,3 +58,7 @@ The desktop source is [GPL-3.0-only](LICENSE.txt). See [third-party notices](rel
 ## Contribute
 
 Open an issue with your Windows and app versions, reproduction steps and a synthetic fixture. Keep OBS credentials and personal data out of issues, logs and screenshots. For a pull request, describe the behavior affected and list the checks run. Keep website marker changes separate from desktop changes where practical.
+
+## Rendering architecture
+
+Studio runs FFmpeg and FFprobe as native child processes using the separately configured FFmpeg folder. The render queue uses the same bridge for CPU, hardware, Instant Cut, audio and montage exports. The portable release has no PowerShell runtime scripts. PowerShell remains a build and test prerequisite for developers.

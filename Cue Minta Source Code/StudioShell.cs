@@ -29,8 +29,7 @@ internal sealed partial class StudioShell : Form
     Rectangle miniBounds;
     sealed class ActiveRender
     {
-        public Process Process;
-        public bool Cancelled;
+        public readonly System.Threading.CancellationTokenSource Cancellation = new System.Threading.CancellationTokenSource();
     }
     readonly Dictionary<string,ActiveRender> activeRenders = new Dictionary<string,ActiveRender>();
     readonly HashSet<string> renderJournal = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -456,11 +455,8 @@ internal sealed partial class StudioShell : Form
                 case "export": await Export(msg); break;
                 case "cancel":
                     ActiveRender pending;
-                    if (activeRenders.TryGetValue(TextOf(msg,"job"),out pending) && !pending.Process.HasExited)
-                    {
-                        pending.Cancelled = true;
-                        await StopRenderTree(pending.Process);
-                    }
+                    if (activeRenders.TryGetValue(TextOf(msg,"job"),out pending))
+                        pending.Cancellation.Cancel();
                     break;
                 case "theme":
                     SetChromeTheme(TextOf(msg,"dark") == "True");
@@ -749,7 +745,6 @@ internal sealed partial class StudioShell : Form
     }
 
     static string Quote(string value) { return "\"" + value.Replace("\"","\\\"") + "\""; }
-    static string Literal(string value) { return "'" + value.Replace("'","''") + "'"; }
     static string Number(double value) { return value.ToString("0.######",CultureInfo.InvariantCulture); }
 
     async Task<object> Describe(string path)
@@ -877,15 +872,6 @@ internal sealed partial class StudioShell : Form
             if (process.ExitCode != 0) throw new InvalidOperationException(error.Trim());
             return result;
         }
-    }
-
-    static string CropOf(Dictionary<string,object> msg, string key)
-    {
-        string value = TextOf(msg,key);
-        var parts = value.Split(',');
-        if (parts.Length != 4 || parts.Any(p => !System.Text.RegularExpressions.Regex.IsMatch(p,@"^\d{1,7}$")))
-            throw new ArgumentException("Select the video regions before exporting.");
-        return value;
     }
 
     sealed class ExportReceipt
@@ -1036,14 +1022,6 @@ internal sealed partial class StudioShell : Form
         finally {frames.Release();}
     }
 
-    static async Task StopRenderTree(Process process)
-    {
-        if (process.HasExited) return;
-        using (var kill = Process.Start(new ProcessStartInfo("taskkill.exe","/PID " + process.Id + " /T /F")
-            { CreateNoWindow=true, UseShellExecute=false }))
-            await Task.Run(() => kill.WaitForExit());
-    }
-
     async Task Export(Dictionary<string,object> msg)
     {
         if (activeRenders.Count >= 3) throw new InvalidOperationException("Too many simultaneous exports.");
@@ -1074,102 +1052,43 @@ internal sealed partial class StudioShell : Form
         Guid renderTemp = Guid.NewGuid();
         if (activeRenders.ContainsKey(job)) throw new InvalidOperationException("This export is already running.");
         string temporary = Path.Combine(Path.GetDirectoryName(output),".cueminta-" + renderTemp.ToString("N") + (mode == "audio" ? ".m4a" : ".mp4"));
-        string command = "& " + Literal(Path.Combine(root,"Export-CueMintaClip.ps1")) + " -InputFile " + Literal(input) + " -OutputFile " + Literal(output) +
-            " -StartSeconds " + Number(Num(msg,"start")) + " -DurationSeconds " + Number(duration) + " -Facecam " + CropOf(msg,"face") +
-            " -Gameplay " + CropOf(msg,"game") + " -OutputWidth " + Number(width) + " -OutputHeight " + Number(height) +
-            " -Layout " + Literal(layout) + " -Framing " + Literal(framing) + " -Encoder " + Literal(encoder) + " -JobId " + Literal(renderTemp.ToString()) + " -ReportProgress";
-        command += " -Mode " + Literal(mode) + " -Threads " + Number(threads) + " -EncoderCacheDirectory " + Literal(Path.Combine(Data,"Encoder Profiles"));
-        if (layout == "dual" && mode == "render") command += " -Facecam2 " + CropOf(msg,"face2");
-        if (layout == "custom" && mode == "render")
-        {
-            command += " -TemplateGame " + CropOf(msg,"templateGame");
-            if (TextOf(msg,"templateFace") != "") command += " -TemplateFace " + CropOf(msg,"templateFace");
-        }
-        if (TextOf(msg,"faceSize") != "") command += " -FaceSize " + Number(Num(msg,"faceSize"));
-        if (TextOf(msg,"faceX") != "") command += " -FaceX " + Number(Num(msg,"faceX"));
-        if (TextOf(msg,"faceY") != "") command += " -FaceY " + Number(Num(msg,"faceY"));
-        if (TextOf(msg,"rotation") != "") command += " -Rotation " + Number(Num(msg,"rotation"));
-        if (TextOf(msg,"mirror") == "True") command += " -Mirror";
-        command += " -ToolsDirectory " + Literal(Path.GetDirectoryName(Tool("ffmpeg")));
-        string sequenceManifest = null;
-        object sequence;
-        if (msg.TryGetValue("sequence",out sequence) && sequence != null)
-        {
-            if (mode != "render") throw new ArgumentException("Sequences require video export.");
-            sequenceManifest = Path.Combine(staging,"sequence-" + renderTemp.ToString("N") + ".json");
-            File.WriteAllText(sequenceManifest,json.Serialize(sequence));
-            command += " -SequenceManifest " + Literal(sequenceManifest);
-        }
-        command = "try { " + command + " } catch { [Console]::Error.WriteLine($_.Exception.Message); exit 1 }";
-        string encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes(command));
-        Process process;
-        try { process = Process.Start(StartInfo("powershell.exe","-NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -EncodedCommand " + encoded)); }
-        catch { if (sequenceManifest != null) CleanRenderFile(sequenceManifest); throw; }
-        var active = new ActiveRender { Process=process };
+        string ffmpeg = Tool("ffmpeg"), ffprobe = Tool("ffprobe");
+        string filterFile = Path.Combine(staging,"sequence-" + renderTemp.ToString("N") + ".json.filter");
+        var active = new ActiveRender();
+        var progress = new Progress<double>(value => {
+            if (activeRenders.ContainsKey(job) && !active.Cancellation.IsCancellationRequested)
+                Push(new { type = "progress", job, progress = value });
+        });
+        var render = new StudioRender(ffmpeg,ffprobe,Path.Combine(Data,"Encoder Profiles"),active.Cancellation.Token,((IProgress<double>)progress).Report, diagnostics => {
+            try { File.WriteAllText(Path.Combine(Data,"last-render.log"),diagnostics); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        });
         activeRenders.Add(job,active);
         renderJournal.Add(temporary);
         SaveRenderJournal();
-        string actualEncoder = "";
-        double? actualStart = null;
-        bool stalled = false;
-        long lastMediaTime = -1;
-        var inactivity = Stopwatch.StartNew();
         try
         {
-            var errors = process.StandardError.ReadToEndAsync();
-            while (true)
-            {
-                var next = process.StandardOutput.ReadLineAsync();
-                using (var deadline = new System.Threading.CancellationTokenSource())
-                {
-                    var timeout = Task.Delay(TimeSpan.FromMinutes(3), deadline.Token);
-                    if (await Task.WhenAny(next,timeout) != next && !process.HasExited)
-                    {
-                        stalled = true;
-                        await StopRenderTree(process);
-                    }
-                    deadline.Cancel();
-                }
-                string line = await next;
-                if (line == null) break;
-                double reportedStart;
-                if (line.StartsWith("ActualStart: ") && Double.TryParse(line.Substring(13),NumberStyles.Float,CultureInfo.InvariantCulture,out reportedStart))
-                    actualStart = reportedStart;
-                long micro;
-                if (line.StartsWith("out_time_us=") && Int64.TryParse(line.Substring(12),out micro))
-                {
-                    if(micro!=lastMediaTime){lastMediaTime=micro;inactivity.Restart();}
-                    else if(inactivity.Elapsed>=TimeSpan.FromMinutes(3)&&!process.HasExited){stalled=true;await StopRenderTree(process);}
-                    Push(new { type = "progress", job, progress = Math.Max(0,Math.Min(0.99,micro / (duration * 1000000))) });
-                }
-                if (line.StartsWith("Encoder: ")) actualEncoder = line.Substring(9);
-            }
-            await Task.Run(() => process.WaitForExit());
-            string diagnostics = await errors;
-            try { File.WriteAllText(Path.Combine(Data,"last-render.log"),diagnostics.Length > 65536 ?
-                diagnostics.Substring(diagnostics.Length-65536) : diagnostics); } catch (IOException) {}
-            if (process.ExitCode == 0 && File.Exists(output))
-            {
-                WriteExportReceipt(job,output,mode,actualEncoder,actualStart);
-                completedClip = output;
-                Push(new { type = "complete", job, output, actualStart, encoder = actualEncoder });
-                if (mini || !Visible) tray.ShowBalloonTip(5000,"Your clip is ready",Path.GetFileName(output),ToolTipIcon.Info);
-            }
-            else
-            {
-                string error = active.Cancelled ? "Export cancelled." : stalled ? "Export stalled and was stopped. Retry the job." : "Could not export this clip. Check the range, source and destination.";
-                var last = System.Text.RegularExpressions.Regex.Matches(diagnostics, "<S S=\"Error\">([^<]*)");
-                if (!active.Cancelled && last.Count > 0)
-                    error += " " + System.Net.WebUtility.HtmlDecode(last[last.Count-1].Groups[1].Value).Replace("_x000D__x000A_"," ").Trim();
-                Push(new { type = "failed", job, cancelled = active.Cancelled, error });
-            }
+            var result = await Task.Run(() => render.Export(msg,output,temporary,filterFile));
+            WriteExportReceipt(job,output,mode,result.Encoder,result.ActualStart);
+            completedClip = output;
+            Push(new { type = "complete", job, output, actualStart = result.ActualStart, encoder = result.Encoder });
+            if (mini || !Visible) tray.ShowBalloonTip(5000,"Your clip is ready",Path.GetFileName(output),ToolTipIcon.Info);
+        }
+        catch (OperationCanceledException)
+        {
+            Push(new { type = "failed", job, cancelled = true, error = "Export cancelled." });
+        }
+        catch (Exception error)
+        {
+            Push(new { type = "failed", job, cancelled = false, error = error.Message });
         }
         finally
         {
             activeRenders.Remove(job);
-            process.Dispose();
+            active.Cancellation.Dispose();
             CleanRenderFile(temporary);
-            if (sequenceManifest != null) { CleanRenderFile(sequenceManifest); CleanRenderFile(sequenceManifest+".filter"); }
+            CleanRenderFile(filterFile);
             SaveRenderJournal();
         }
     }
