@@ -172,15 +172,18 @@
           <p>CueMinta is a free YouTube livestream timestamp logger. Watch the stream, capture preset or custom ranges, name and edit each moment, then copy, share, email, import, or export the complete timestamp list.</p>
         </section>
         <section class="about-card studio-release" id="windows-studio" aria-labelledby="studio-heading">
-          <div><span class="micro-label">WINDOWS DESKTOP APP</span><h2 id="studio-heading">CueMinta Studio</h2><p>Developed by DHRJ Works. Free for Windows 11 x64.</p><p>Local recording editing requires a separate FFmpeg installation. Follow first-launch setup or open the installation guide. Live Marker works before FFmpeg setup.</p></div>
-          <p>Mark highlights with Mini, OBS or your phone. Import a local recording, review Smart Scan suggestions, trim a clip, choose a layout and export up to 4K.</p>
-          <div class="studio-links">
-            <button type="button" disabled>Download for Windows — Coming Soon</button>
-            <button type="button" disabled>Portable Download — Coming Soon</button>
-            <a href="https://github.com/dheeraj-6/cueminta/tree/main/Cue%20Minta%20Source%20Code">View Source Code</a>
+          <div class="studio-overview">
+            <span class="micro-label">WINDOWS DESKTOP APP</span>
+            <h2 id="studio-heading">CueMinta Studio</h2>
+            <p>Developed by DHRJ Works. Free for Windows 11 x64.</p>
+            <p>Mark highlights with Mini, OBS or your phone. Import a local recording, review Smart Scan suggestions, trim a clip, choose a layout and export up to 4K.</p>
+            <p>Local recording editing requires a separate FFmpeg installation. Follow first-launch setup or open the installation guide. Live Marker works before FFmpeg setup.</p>
+            <div class="studio-actions">
+              <button type="button" class="primary" id="studio-download" aria-haspopup="dialog">Download</button>
+              <a class="secondary" href="https://github.com/dheeraj-6/cueminta/tree/main/Cue%20Minta%20Source%20Code">View Source Code</a>
+            </div>
           </div>
           <img src="Cue%20Minta%20Windows/screenshots/studio.png" alt="CueMinta Studio editor with a synthetic recording" loading="lazy" />
-          <p>The first Windows release is pending verification. The initial build will be unsigned. Keep Windows protections enabled.</p>
           <div class="studio-links">
             <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/README.md">Get started, install, or troubleshoot</a>
             <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/FEATURES.md">Features and workflows</a>
@@ -195,8 +198,21 @@
         </section>
       </main>
     </div>
+    <dialog class="studio-download-dialog" id="studio-download-dialog" aria-labelledby="studio-download-title">
+      <div class="studio-dialog-heading">
+        <h2 id="studio-download-title">Download CueMinta Studio</h2>
+        <form method="dialog"><button type="submit" class="secondary" autofocus>Close</button></form>
+      </div>
+      <p id="studio-download-status" role="status">Windows downloads are currently unavailable.</p>
+      <div class="studio-download-options">
+        <a id="studio-installer" aria-disabled="true">Windows Installer (Recommended)</a>
+        <a id="studio-portable" aria-disabled="true">Portable ZIP</a>
+      </div>
+      <p>The initial release is unsigned. SmartScreen may warn and Smart App Control may block it.</p>
+    </dialog>
     <div id="toast" class="toast" role="status"></div>
     <script src="app.js"></script>
+    <script src="studio-downloads.js"></script>
     <script src="https://www.youtube.com/iframe_api"></script>
   </body>
 </html>

@@ -243,7 +243,45 @@ h2 { margin: 0; font-size: 1.375rem; font-weight: 500; letter-spacing: -.015em; 
   .item-actions { flex-direction: column; }
 }
 
-.studio-release { display: grid; gap: 1rem; }
-.studio-links { display: flex; flex-wrap: wrap; gap: .65rem 1rem; }
+.studio-release {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px 24px;
+  padding: 20px 0;
+  margin-bottom: 24px;
+}
+.studio-overview { min-width: 0; }
+.studio-overview p + p { margin-top: 6px; }
+.studio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.studio-actions .secondary { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.studio-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 .studio-links a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
-.studio-release img { max-width: 100%; height: auto; border-radius: .6rem; }
+.studio-release img { display: block; width: 100%; height: auto; border-radius: .6rem; }
+.studio-download-dialog {
+  width: min(29rem, calc(100% - 24px));
+  padding: 18px;
+  border: 1px solid var(--outline);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.studio-download-dialog::backdrop { background: rgba(0, 0, 0, .72); }
+.studio-dialog-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.studio-download-dialog h2 { font-size: 1.2rem; }
+.studio-download-dialog p { margin: 10px 0; color: var(--muted); font-size: .9rem; }
+.studio-download-dialog p:last-child { margin-bottom: 0; }
+.studio-download-options { display: grid; gap: 8px; }
+.studio-download-options a {
+  display: block;
+  padding: 12px;
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+.studio-download-options a[href]:hover { border-color: var(--primary); background: var(--primary-soft); }
+.studio-download-options a[aria-disabled="true"] { color: var(--muted); }
+@media (max-width: 750px) {
+  .studio-release { grid-template-columns: minmax(0, 1fr); }
+}
