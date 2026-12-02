@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CueMinta Studio FAQ — AI Clipping, Privacy &amp; Exports</title>
+    <meta name="description" content="Answers about free AI clipping, watermarks, OBS support, offline processing, GPU and 4K exports, portable updates and Windows security.">
+    <meta name="theme-color" content="#17191d">
+    <link rel="canonical" href="https://dheeraj-6.github.io/cueminta/faq.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="CueMinta">
+    <meta property="og:title" content="CueMinta Studio FAQ — AI Clipping, Privacy &amp; Exports">
+    <meta property="og:description" content="Answers about free AI clipping, watermarks, OBS support, offline processing, GPU and 4K exports, portable updates and Windows security.">
+    <meta property="og:url" content="https://dheeraj-6.github.io/cueminta/faq.html">
+    <meta property="og:image" content="https://dheeraj-6.github.io/cueminta/assets/cueminta-social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="CueMinta Studio editor with gameplay, vertical preview and timeline">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CueMinta Studio FAQ — AI Clipping, Privacy &amp; Exports">
+    <meta name="twitter:description" content="Answers about free AI clipping, watermarks, OBS support, offline processing, GPU and 4K exports, portable updates and Windows security.">
+    <meta name="twitter:image" content="https://dheeraj-6.github.io/cueminta/assets/cueminta-social.jpg">
+    <meta name="twitter:image:alt" content="CueMinta Studio editor with gameplay, vertical preview and timeline">
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dheeraj-6.github.io/cueminta/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ",
+          "item": "https://dheeraj-6.github.io/cueminta/faq.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dheeraj-6.github.io/cueminta/faq.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is CueMinta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CueMinta Studio is a free Windows app from DHRJ Works for marking livestreams, suggesting highlights from local recordings, and editing and exporting clips. CueMinta Web Marker runs in a browser and saves YouTube timestamps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is CueMinta Studio free and open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The desktop app is GPL-3.0-only and free for personal or commercial use under that license. Cue Minta is an alternate spelling of the name. The desktop license covers the original desktop source code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is CueMinta a free AI clip generator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Smart Scan uses local audio-event and speech-activity analysis to suggest highlight ranges. You can preview, adjust and approve those ranges before exporting. It analyzes audio rather than the video image or a transcript."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does CueMinta add watermarks or require an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CueMinta Studio exports without watermarks and has no subscriptions, ads or required account. External websites and content providers may have their own access requirements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can CueMinta make gaming highlights and vertical videos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Crop gameplay and facecam, trim ranges, and choose a portrait layout for Shorts, TikTok or Reels. Safe-area guides help keep important content away from approximate platform overlays."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does CueMinta work with OBS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Connect via OBS WebSocket to mark against the OBS timer and link finished recordings when their paths are available. You can also mark from a phone or set up an OBS browser dock."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can CueMinta edit footage offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Local editing, Smart Scan and rendering work offline after the portable app, WebView2 and compatible FFmpeg tools are available. YouTube playback and update checks require internet access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does CueMinta upload my recordings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CueMinta processes your recordings, Smart Scan analysis and exported clips on your computer. YouTube playback connects to YouTube, update checks contact GitHub, and Phone Remote uses the local network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does CueMinta need FFmpeg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CueMinta uses FFmpeg and FFprobe to inspect recordings, analyze audio, generate previews and export clips. They are configured separately. Live Marker can run without them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I download and open CueMinta Studio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the website’s Download button when the public release is available. Extract the full portable ZIP, open CueMinta Studio.exe and follow first-launch FFmpeg setup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Windows warn about CueMinta Studio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The executable is unsigned. SmartScreen can warn about unfamiliar downloads, while Smart App Control or organization policy may block launch. Verify the ZIP and keep Windows protections enabled."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does CueMinta support GPU acceleration and 4K?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Video export supports up to 4K and can use compatible NVIDIA, AMD or Intel encoders. Automatic mode tests the requested profile and can fall back to CPU encoding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I update CueMinta Studio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check for updates in Settings. Confirm a newer portable download, let CueMinta verify its SHA-256, then extract it to a new folder and open it there. Your projects and settings stay in local app data."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <div class="shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="./"><img class="brand-mark" src="logo.svg" alt="" width="38" height="38"><span>CueMinta</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="features.html">Features</a>
+        <a href="getting-started.html">Windows setup</a>
+        <a href="./#web-marker">Web Marker</a>
+      </nav>
+    </header>
+    <main id="main" class="guide" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-current="page">FAQ</span></nav>
+      <h1>CueMinta Studio frequently asked questions</h1>
+      <div id="faq" class="faq-list">
+        <section><h2>What is CueMinta?</h2><p>CueMinta Studio is a free Windows app from DHRJ Works for marking livestreams, suggesting highlights from local recordings, and editing and exporting clips. CueMinta Web Marker runs in a browser and saves YouTube timestamps.</p></section>
+        <section><h2>Is CueMinta Studio free and open source?</h2><p>Yes. The desktop app is GPL-3.0-only and free for personal or commercial use under that license. Cue Minta is an alternate spelling of the name. The desktop license covers the original desktop source code.</p></section>
+        <section><h2>Is CueMinta a free AI clip generator?</h2><p>Smart Scan uses local audio-event and speech-activity analysis to suggest highlight ranges. You can preview, adjust and approve those ranges before exporting. It analyzes audio rather than the video image or a transcript.</p></section>
+        <section><h2>Does CueMinta add watermarks or require an account?</h2><p>CueMinta Studio exports without watermarks and has no subscriptions, ads or required account. External websites and content providers may have their own access requirements.</p></section>
+        <section><h2>Can CueMinta make gaming highlights and vertical videos?</h2><p>Yes. Crop gameplay and facecam, trim ranges, and choose a portrait layout for Shorts, TikTok or Reels. Safe-area guides help keep important content away from approximate platform overlays.</p></section>
+        <section><h2>Does CueMinta work with OBS?</h2><p>Yes. Connect via OBS WebSocket to mark against the OBS timer and link finished recordings when their paths are available. You can also mark from a phone or set up an OBS browser dock.</p></section>
+        <section><h2>Can CueMinta edit footage offline?</h2><p>Local editing, Smart Scan and rendering work offline after the portable app, WebView2 and compatible FFmpeg tools are available. YouTube playback and update checks require internet access.</p></section>
+        <section><h2>Does CueMinta upload my recordings?</h2><p>CueMinta processes your recordings, Smart Scan analysis and exported clips on your computer. YouTube playback connects to YouTube, update checks contact GitHub, and Phone Remote uses the local network.</p></section>
+        <section><h2>Why does CueMinta need FFmpeg?</h2><p>CueMinta uses FFmpeg and FFprobe to inspect recordings, analyze audio, generate previews and export clips. They are configured separately. Live Marker can run without them.</p></section>
+        <section><h2>How do I download and open CueMinta Studio?</h2><p>Use the website’s Download button when the public release is available. Extract the full portable ZIP, open CueMinta Studio.exe and follow first-launch FFmpeg setup.</p></section>
+        <section><h2>Why does Windows warn about CueMinta Studio?</h2><p>The executable is unsigned. SmartScreen can warn about unfamiliar downloads, while Smart App Control or organization policy may block launch. Verify the ZIP and keep Windows protections enabled.</p></section>
+        <section><h2>Does CueMinta support GPU acceleration and 4K?</h2><p>Video export supports up to 4K and can use compatible NVIDIA, AMD or Intel encoders. Automatic mode tests the requested profile and can fall back to CPU encoding.</p></section>
+        <section><h2>How do I update CueMinta Studio?</h2><p>Check for updates in Settings. Confirm a newer portable download, let CueMinta verify its SHA-256, then extract it to a new folder and open it there. Your projects and settings stay in local app data.</p></section>
+      </div>
+      <p><a href="getting-started.html">Windows setup and security</a> · <a href="features.html">Studio workflows</a> · <a href="privacy.html">Privacy details</a></p>
+    </main>
+    <footer class="studio-links" aria-label="CueMinta project">
+      <span>Developed by DHRJ Works</span>
+      <a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/RELEASE-NOTES.md">Release notes</a>
+      <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Source%20Code/LICENSE.txt">Desktop license</a>
+      <a href="https://github.com/dheeraj-6/cueminta/issues">Report an issue</a>
+    </footer>
+    </div>
+  </body>
+</html>

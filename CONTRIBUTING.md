@@ -7,3 +7,5 @@ Run the Web Marker and download-link checks from the repository root:
     node --test tests/app.test.cjs tests/studio-downloads.test.cjs
 
 See the [security reporting instructions](SECURITY.md) for vulnerabilities.
+
+For website and documentation changes, check links, screenshot credits and page metadata. See the [search indexing and metadata guide](SEARCH-INDEXING.md).

@@ -1,64 +1,55 @@
-# CueMinta Studio source
+# Build and develop CueMinta Studio
 
-CueMinta Studio is built for Windows 11 x64 by DHRJ Works. It uses a C# WinForms host, WebView2, vanilla HTML/CSS/JavaScript, Windows PowerShell, and FFmpeg command-line tools.
-
-- [Architecture](#architecture)
-- [Build](#build)
-- [Test](#test)
-- [Release](#release)
-- [Contribute](#contribute)
+CueMinta Studio is a portable Windows desktop app from **DHRJ Works**. See the [Windows user guide](../Cue%20Minta%20Windows/README.md) to run the app and configure an external copy of FFmpeg.
 
 ## Architecture
 
-| Path | Purpose |
+| Path | Runtime or development role |
 | --- | --- |
-| `StudioShell.cs`, `StudioChrome.cs`, `StudioMedia.cs`, `StudioEditTools.cs` | Windows host, tray and Mini, native playback, editing and the WebView2 bridge |
-| `ui/` | Studio workspace, YouTube player, layout editor and Smart Scan worker |
-| `ObsConnection.cs`, `PhoneRemote.cs` | OBS WebSocket and local remote pairing |
-| `Encoders.ps1`, `Export-CueMintaClip.ps1`, `Sequence-CueMinta.ps1` | Encoder selection, clips and montage rendering |
-| `Setup-Studio.cs`, `StudioUpdates.cs` | Per-user setup and verified release downloads |
-| `release/dependencies.json`, `Prepare-SmartScan.ps1` | Pinned tools, model files, inference runtime and their SHA-256 hashes |
-| `tests/` | Native and desktop regression checks |
+| StudioShell.cs, StudioChrome.cs | C# WinForms host, WebView2 bridge and custom chrome, tray and Mini |
+| ui/ | HTML, CSS and JavaScript workspace, YouTube player, export queue and Smart Scan worker |
+| StudioRender.cs, StudioMedia.cs, StudioEditTools.cs | Native FFmpeg and FFprobe processes, rendering, media metadata, previews and editing support |
+| ObsConnection.cs, PhoneRemote.cs | OBS WebSocket client and LAN remote pairing |
+| StudioUpdates.cs, ReleaseInfo.cs | Portable GitHub Releases discovery, download verification and build metadata |
+| Prepare-SmartScan.ps1, release/dependencies.json | Pinned SDK, compiler, models and inference runtime dependencies with SHA-256 checks |
+| tests/ | Native renderer, packaging, bridge, UI and integration regression tests |
 
-Smart Scan uses YAMNet for audio events, Silero VAD for speech boundaries and ONNX Runtime Web for inference. Automatic and Fast modes share the pinned model and runtime download configuration. The app calls FFmpeg and FFprobe as separate processes.
+Smart Scan runs local inference with ONNX Runtime Web. YAMNet classifies audio events and Silero VAD detects speech activity in Automatic mode. Fast mode uses YAMNet without the speech boundary pass. The runtime needs WebView2 Evergreen and local model assets, which the build assembles. PowerShell is used for developer build and test scripts. Portable exports use the C# renderer and external FFmpeg.
 
-## Build
+## Build a local candidate
 
-Clone the repository and open Windows PowerShell 5.1 in **Cue Minta Source Code**. Use a Windows 11 x64 workstation with .NET Framework and WebView2 Evergreen. The candidate script downloads and verifies the pinned Roslyn compiler, WebView2 SDK, QRCoder and model assets. Install FFmpeg and FFprobe separately for media editing. Internet access is needed for the first build.
+Use Windows 11 x64, .NET Framework, Windows PowerShell 5.1 and WebView2 Evergreen. A first build needs internet access for pinned inputs. From the repository root, open Windows PowerShell in **Cue Minta Source Code**.
 
-```powershell
+~~~powershell
 .\Build-Release.ps1 -Version 0.1.0 -Candidate
-```
+~~~
 
-Run `dist\release-0.1.0\app\CueMinta Studio.exe` to test. The candidate portable ZIP is in `dist\release-0.1.0\local-test-only`. The build never publishes assets.
+The test app is in **dist\release-0.1.0\app** and the test ZIP in **dist\release-0.1.0\local-test-only**. Choose a new empty output directory with **-OutputDirectory** when rebuilding. Open **CueMinta Studio.exe** from the app folder, then choose the bin folder for a compatible Windows build of FFmpeg and FFprobe. Check compatibility through **Settings → FFmpeg**. Local rendering needs H.264 and AAC encoding and the scale filter with reset_sar.
 
-For a development build with your own dependencies, extract WebView2 SDK and QRCoder packages using the layouts in `release/dependencies.json`. Supply a directory containing both FFmpeg executables. The FFmpeg build needs libx264 and a scale filter with `reset_sar`.
+For a development build with existing WebView2 SDK and QRCoder packages, supply the extracted package folders using the file layout in [dependencies.json](release/dependencies.json).
 
-```powershell
-.\Build-Studio.ps1 -ToolsDirectory C:\Tools\FFmpeg\bin -WebViewSdk C:\Tools\WebView2-SDK -QrSdk C:\Tools\QRCoder
-```
+~~~powershell
+.\Build-Studio.ps1 -OutputDirectory .\dist\dev -WebViewSdk .\deps\WebView2-SDK -QrSdk .\deps\QRCoder
+~~~
 
-## Test
+## Run regression checks
 
-Run the desktop suite in an interactive Windows session. It uses synthetic media and an isolated profile. YouTube and OBS checks require their documented network access. See the [release checklist](release/Release-checklist.md) for clean-machine and Defender verification.
+Use an interactive Windows session and a compatible separately configured FFmpeg. Set **CUEMINTA_FFMPEG_DIR** to its bin folder for the current test shell. Use synthetic or legally shareable media.
 
-```powershell
-.\tests\Run-StudioChecks.ps1 -BuildDirectory .\dist\release-0.1.0\app -ToolsDirectory C:\Tools\FFmpeg\bin
-.\Test-StudioEncoders.ps1 -ToolsDirectory C:\Tools\FFmpeg\bin
-```
+~~~powershell
+.\tests\Run-StudioChecks.ps1 -BuildDirectory .\dist\release-0.1.0\app
+~~~
 
-Run `node --test tests/app.test.cjs` from the repository root to test Web Marker. The GitHub Actions candidate workflow builds on Windows and tests Web Marker without a publishing step.
+The suite uses an isolated application profile and includes native rendering, UI, Smart Scan, queue, Phone Remote and OBS checks. Follow the [clean Windows checklist](../Cue%20Minta%20Windows/TEST-CHECKLIST.md) for verification of the actual browser-downloaded ZIP.
 
-## Release
+From the repository root, run **node --test tests/app.test.cjs tests/studio-downloads.test.cjs** for Web Marker and public download gating. The [Windows candidate workflow](../.github/workflows/windows-candidate.yml) builds the portable candidate and runs the web checks without publishing binaries.
 
-Use [the release build guide](release/README.md) to build the release with external FFmpeg. The portable ZIP omits both FFmpeg executables. It produces the portable ZIP, notices and checksums. Use the Git commit for the approved source when tagging the release. See the [code signing policy](SIGNING.md) for future SignPath approval.
+## Build and approve a release
 
-The desktop source is [GPL-3.0-only](LICENSE.txt). See [third-party notices](release/THIRD-PARTY.md) and [FFmpeg provenance](release/FFmpeg-Provenance.md). Linked components and models retain their respective licenses.
+Run **.\Build-Release.ps1 -Version 0.1.0** without the candidate flag in an empty output folder to generate the portable ZIP, SHA-256 manifest and notices. The script pins build inputs and fixes ZIP order and timestamps. Build and review the files against the approved source commit and document the tested configurations before publication. Use the exact release filename described in the [release build guide](release/README.md).
 
-## Contribute
+The release ZIP excludes FFmpeg and FFprobe. Review [third-party notices](release/THIRD-PARTY.md), [FFmpeg provenance](release/FFmpeg-Provenance.md), the [release checklist](release/Release-checklist.md) and the [future SignPath code-signing policy](SIGNING.md).
 
-Open an issue with your Windows and app versions, reproduction steps and a synthetic fixture. Keep OBS credentials and personal data out of issues, logs and screenshots. For a pull request, describe the behavior affected and list the checks run. Keep website marker changes separate from desktop changes where practical.
+## License and contributions
 
-## Rendering architecture
-
-Studio runs FFmpeg and FFprobe as native child processes using the separately configured FFmpeg folder. The render queue uses the same bridge for CPU, hardware, Instant Cut, audio and montage exports. The portable release has no PowerShell runtime scripts. PowerShell remains a build and test prerequisite for developers.
+The original desktop source is [GPL-3.0-only](LICENSE.txt). Dependencies and model assets retain their applicable licenses. Contribution instructions are in [CONTRIBUTING.md](../CONTRIBUTING.md). Report vulnerabilities through the [security policy](../SECURITY.md). Omit private recordings, API keys, local paths and OBS credentials from logs or issues.

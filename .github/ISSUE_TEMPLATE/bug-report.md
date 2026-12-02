@@ -1,13 +1,19 @@
 ---
 name: Bug report
-about: Report a problem in CueMinta Studio or Web Marker
+about: Report a problem in CueMinta Studio or CueMinta Web Marker
 ---
+### Which product is affected?
+
+CueMinta Studio for Windows or CueMinta Web Marker in a browser.
+
 ### What happened?
+
+Describe the workflow you tried and the result you expected.
 
 ### Steps to reproduce
 
-### What did you expect?
+Include the shortest steps and a synthetic example if available.
 
 ### Environment
 
-Include the CueMinta version, Windows build or browser version, and whether FFmpeg is configured. For desktop export bugs, include the encoder and output layout. Use a synthetic sample if possible. Remove private paths, URLs, recordings, tokens and passwords before posting.
+For Studio, include the app version, Windows build, FFmpeg version, and export preset or encoder if relevant. For Web Marker, include the browser version. Remove private paths, links, recordings, tokens and passwords before posting.

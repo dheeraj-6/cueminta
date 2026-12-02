@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Download &amp; Set Up CueMinta Studio for Windows</title>
+    <meta name="description" content="Check portable Windows ZIP availability, set up FFmpeg and FFprobe, and learn how to create, update and remove CueMinta Studio.">
+    <meta name="theme-color" content="#17191d">
+    <link rel="canonical" href="https://dheeraj-6.github.io/cueminta/getting-started.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="CueMinta">
+    <meta property="og:title" content="Download &amp; Set Up CueMinta Studio for Windows">
+    <meta property="og:description" content="Check portable Windows ZIP availability, set up FFmpeg and FFprobe, and learn how to create, update and remove CueMinta Studio.">
+    <meta property="og:url" content="https://dheeraj-6.github.io/cueminta/getting-started.html">
+    <meta property="og:image" content="https://dheeraj-6.github.io/cueminta/assets/cueminta-social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="CueMinta Studio editor with gameplay, vertical preview and timeline">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Download &amp; Set Up CueMinta Studio for Windows">
+    <meta name="twitter:description" content="Check portable Windows ZIP availability, set up FFmpeg and FFprobe, and learn how to create, update and remove CueMinta Studio.">
+    <meta name="twitter:image" content="https://dheeraj-6.github.io/cueminta/assets/cueminta-social.jpg">
+    <meta name="twitter:image:alt" content="CueMinta Studio editor with gameplay, vertical preview and timeline">
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dheeraj-6.github.io/cueminta/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Windows setup",
+          "item": "https://dheeraj-6.github.io/cueminta/getting-started.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <div class="shell">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="./"><img class="brand-mark" src="logo.svg" alt="" width="38" height="38"><span>CueMinta</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="features.html">Features</a>
+        <a href="getting-started.html">Windows setup</a>
+        <a href="./#web-marker">Web Marker</a>
+      </nav>
+    </header>
+    <main id="main" class="guide" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-current="page">Windows setup</span></nav>
+      <h1>Download and set up CueMinta Studio on Windows</h1>
+      <p class="intro">CueMinta Studio is a portable Windows 11 x64 app from DHRJ Works. Extract the ZIP into a folder and open the app.</p>
+      <section id="download">
+        <h2>Windows download</h2>
+        <p>The <a href="./#windows-studio">Download button on the homepage</a> links directly to the portable ZIP when a verified public release is available. Check <a href="https://github.com/dheeraj-6/cueminta/releases">GitHub Releases</a> for the current status and checksum.</p>
+        <ol><li>Download <strong>CueMinta-Studio-Windows-x64.zip</strong> and <strong>SHA256SUMS.txt</strong> from the same release.</li><li>Compare the ZIP’s SHA-256 checksum, then right-click the ZIP and choose <strong>Extract All</strong>.</li><li>Open <strong>CueMinta Studio.exe</strong> inside the extracted folder. Keep its companion files beside it.</li><li>Follow the one-time FFmpeg setup for editing and exports.</li></ol>
+      </section>
+      <section id="requirements">
+        <h2>System requirements</h2>
+        <ul><li>Windows 11 x64 on a 64-bit Intel or AMD PC with Microsoft Edge WebView2 Evergreen.</li><li>Compatible external FFmpeg and FFprobe for local media, Smart Scan and exports.</li><li>A dedicated GPU is optional. Processing speed depends on the recording, resolution and hardware.</li><li>Available disk space for extracted files, temporary media and exports.</li></ul>
+      </section>
+      <section id="ffmpeg">
+        <h2>Set up FFmpeg and FFprobe</h2>
+        <ol><li>Download the Windows <strong>release essentials ZIP</strong> from <a href="https://www.gyan.dev/ffmpeg/builds/">Gyan’s FFmpeg builds</a>.</li><li>Extract the entire FFmpeg ZIP. Open the extracted folder and find <strong>bin</strong>, which contains <code>ffmpeg.exe</code> and <code>ffprobe.exe</code>.</li><li>In CueMinta’s first-launch setup, choose that <strong>bin</strong> folder. If the app detects existing compatible tools, you can use those. Open <strong>Settings → FFmpeg</strong> to retest or change a folder later.</li></ol>
+        <p>Use <strong>Live Marker</strong> while FFmpeg is unconfigured. For browser-only timestamp marking, <a href="./#web-marker">open CueMinta Web Marker</a>.</p>
+      </section>
+      <section id="first-clip">
+        <h2>Create your first clip</h2>
+        <ol><li>In Clip Studio, import a local recording. Set the start and end in <strong>Edit clip</strong> or review candidates in <strong>Smart Scan</strong>.</li><li>Pick the output ratio and layout. For a vertical crop, choose 9:16 and preview your framing.</li><li>Choose <strong>Export clip</strong>, set the location and follow progress in <strong>Export Queue</strong>. Open or re-edit the result in <strong>My Clips</strong>.</li></ol>
+      </section>
+      <section id="security">
+        <h2>Windows security and updates</h2>
+        <p>The executable is unsigned. SmartScreen can warn about unfamiliar downloads, and Smart App Control or organizational policy can block them. Keep Windows protections enabled and verify that your download came from the official release. See the <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/README.md#windows-security-and-checksums">Windows security and checksum instructions</a>.</p>
+        <p>Use <strong>Settings → About CueMinta Studio → Check for updates</strong>. CueMinta can download and verify a newer ZIP after you confirm. Exit the old copy, extract the new ZIP into a fresh folder, then open it there. Projects and preferences stay in local app data when you remove the extracted program folder.</p>
+      </section>
+      <p><a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/README.md">Read the complete Windows guide</a> · <a href="faq.html">Read frequently asked questions</a></p>
+    </main>
+    <footer class="studio-links" aria-label="CueMinta project">
+      <span>Developed by DHRJ Works</span>
+      <a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/RELEASE-NOTES.md">Release notes</a>
+      <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Source%20Code/LICENSE.txt">Desktop license</a>
+      <a href="https://github.com/dheeraj-6/cueminta/issues">Report an issue</a>
+    </footer>
+    </div>
+  </body>
+</html>

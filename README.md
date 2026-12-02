@@ -1,44 +1,57 @@
 # CueMinta Studio
 
-[![Windows candidate](https://github.com/dheeraj-6/cueminta/actions/workflows/windows-candidate.yml/badge.svg)](https://github.com/dheeraj-6/cueminta/actions/workflows/windows-candidate.yml)
+<img src="logo.svg" width="64" height="64" alt="CueMinta logo">
 
-<img src="logo.svg" width="64" alt="CueMinta logo">
+Free, open-source AI clipping software for Windows from **DHRJ Works**. Find promising moments in local recordings, mark livestreams, edit gameplay and facecam, and export clips for Shorts, TikTok and Reels. No watermarks, subscriptions, advertisements or required accounts.
 
-CueMinta Studio is a free Windows desktop app by **DHRJ Works** for marking YouTube highlights and turning local recordings into clips. [Open the official website and Web Marker](https://dheeraj-6.github.io/cueminta/).
+**[Download for Windows](https://dheeraj-6.github.io/cueminta/#windows-studio)** · [Official website](https://dheeraj-6.github.io/cueminta/) · [Open CueMinta Web Marker](https://dheeraj-6.github.io/cueminta/#web-marker)
 
-[Download for Windows](https://dheeraj-6.github.io/cueminta/#windows-studio) · [View desktop source](Cue%20Minta%20Source%20Code/) · [Report an issue](https://github.com/dheeraj-6/cueminta/issues)
+[![Desktop build](https://github.com/dheeraj-6/cueminta/actions/workflows/windows-candidate.yml/badge.svg)](https://github.com/dheeraj-6/cueminta/actions/workflows/windows-candidate.yml)
+[![Desktop license GPL-3.0-only](https://img.shields.io/badge/Desktop%20license-GPL--3.0--only-b51b40)](Cue%20Minta%20Source%20Code/LICENSE.txt)
 
-The desktop source is public. The Windows release is awaiting clean Windows 11 verification. The website will link directly to the portable ZIP after verification.
+The first portable ZIP is awaiting Windows verification. Follow [GitHub Releases](https://github.com/dheeraj-6/cueminta/releases) for the latest public build.
 
-## Two ways to use CueMinta
+![Clip Studio with SuperTux gameplay, clip timeline and 9:16 output preview](Cue%20Minta%20Windows/screenshots/studio.png)
 
-- **Web Marker** runs in a browser. Paste an embeddable YouTube link, mark timestamps and copy or export your list.
-- **CueMinta Studio** runs on Windows 11 x64 with WebView2. Use Live Marker, Mini, OBS and the phone remote to log events. Use Clip Studio and Smart Scan to prepare highlights, create custom layouts and export clips from your own recordings.
+[Gameplay and screenshot credits](Cue%20Minta%20Windows/screenshots/README.md)
 
-![CueMinta Studio Overview](Cue%20Minta%20Windows/screenshots/overview.png)
+## What you can do
 
-## FFmpeg for local editing
+- **Find highlights locally.** Smart Scan analyzes audio events and speech activity. Preview and approve suggested ranges before creating drafts.
+- **Log streams and recordings.** Mark an embeddable YouTube livestream or replay, use Mini or global shortcuts, and capture OBS recording timestamps from Studio, an OBS browser dock or a phone on the same network.
+- **Shape the clip.** Trim, resize gameplay and facecam, change framing at selected timestamps, use safe-area guides or build a montage.
+- **Export several versions.** Batch export in vertical, square or landscape formats at up to 4K. Use compatible hardware encoders or CPU rendering.
 
-Install FFmpeg separately for local editing, Smart Scan and exports. On first launch, CueMinta checks for compatible tools and offers setup if they are missing. See the [FFmpeg setup steps](Cue%20Minta%20Windows/README.md#ffmpeg-setup). Live Marker is available before setup.
+## Quick start
 
-## Run on Windows
+1. Once available, download **CueMinta-Studio-Windows-x64.zip** and its checksum from [GitHub Releases](https://github.com/dheeraj-6/cueminta/releases).
+2. Extract all files and open **CueMinta Studio.exe**.
+3. Follow the one-time FFmpeg setup. Extract a compatible FFmpeg build separately and select its **bin** folder with both executables.
+4. Choose **Live Marker** for a stream link or **Clip Studio** for a local recording.
 
-1. Download **CueMinta-Studio-Windows-x64.zip**.
-2. Extract all files.
-3. Open **CueMinta Studio.exe**.
-4. Complete the one-time FFmpeg setup.
-5. Start using CueMinta Studio.
+**Requirements** · Windows 11 x64, Microsoft Edge WebView2 Evergreen and storage for recordings and exports. Local media features need a compatible FFmpeg and FFprobe pair. A dedicated GPU is optional. The executable is unsigned. See the [Windows setup guide](Cue%20Minta%20Windows/README.md) for checksums and security guidance.
 
-CueMinta Studio.exe is unsigned. Windows may warn about it or block it.
+## CueMinta Web Marker
 
-## Get started
+[Open Web Marker](https://dheeraj-6.github.io/cueminta/#web-marker) to log and share YouTube timestamps from a browser. It saves markers in browser storage and exports timestamp lists. Use Studio to make video clips from local recordings.
 
-See the [Windows guide](Cue%20Minta%20Windows/README.md) for checksum verification and portable setup. In Studio, choose **Live Marker** to paste a YouTube URL, or **Clip Studio** to import a recording, choose a range and confirm an export. The [feature handbook](Cue%20Minta%20Windows/FEATURES.md) covers local analysis, editing and batch export.
+## Documentation and repository layout
 
-Local recording analysis, projects and exports stay on your computer. Embedded YouTube playback connects to YouTube. Phone pairing uses your local network. An update check contacts GitHub when requested. Read the [privacy information](https://dheeraj-6.github.io/cueminta/privacy.html).
+| Where | What you’ll find |
+| --- | --- |
+| [Cue Minta Windows](Cue%20Minta%20Windows/) | [Portable setup and troubleshooting](Cue%20Minta%20Windows/README.md), [feature handbook](Cue%20Minta%20Windows/FEATURES.md), [release notes](Cue%20Minta%20Windows/RELEASE-NOTES.md) |
+| [Cue Minta Source Code](Cue%20Minta%20Source%20Code/) | [Architecture, build and test guide](Cue%20Minta%20Source%20Code/README.md) and [dependency notices](Cue%20Minta%20Source%20Code/release/THIRD-PARTY.md) |
+| [Website and Web Marker](index.html) | Public landing page, setup guides, FAQ and browser workspace |
+| [GitHub Actions](.github/workflows/) | Windows candidate builds and Web Marker regression checks |
 
-## Source and support
+[Creator workflows](https://dheeraj-6.github.io/cueminta/features.html) · [Frequently asked questions](https://dheeraj-6.github.io/cueminta/faq.html) · [Privacy policy](https://dheeraj-6.github.io/cueminta/privacy.html)
 
-Desktop source is offered under [GPL-3.0-only](Cue%20Minta%20Source%20Code/LICENSE.txt). Bundled dependencies retain their [own licenses](Cue%20Minta%20Source%20Code/release/THIRD-PARTY.md). See [build and contribution instructions](Cue%20Minta%20Source%20Code/README.md). In reports, include your Windows and Studio versions, the steps to reproduce, and a synthetic example if possible. Remove personal paths, tokens and OBS passwords before posting.
+## Privacy, license and contributions
 
-The desktop license covers the original code in **Cue Minta Source Code**. Website and Web Marker files have no separate license grant in this repository.
+Recordings, exports and Smart Scan inference stay on your computer. Embedded YouTube playback and release checks contact their providers. Phone Remote uses your local network, and OBS connects to the WebSocket endpoint you configure. [Privacy policy](https://dheeraj-6.github.io/cueminta/privacy.html)
+
+Original desktop source is [GPL-3.0-only](Cue%20Minta%20Source%20Code/LICENSE.txt) for personal and commercial use under that license. Bundled dependencies retain their own terms. The website and Web Marker have no separate license grant in this repository. [Third-party notices](Cue%20Minta%20Source%20Code/release/THIRD-PARTY.md)
+
+[Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/dheeraj-6/cueminta/issues/new?template=bug-report.md) · [Report a security issue](SECURITY.md)
+
+Developed by **DHRJ Works**.

@@ -1,52 +1,122 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Free, open-source Windows toolkit for livestream marking, local audio-based highlight detection, clip editing and batch exports. No subscriptions or watermarks." />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#000000" />
-    <link rel="canonical" href="https://dheeraj-6.github.io/cueminta/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="CueMinta" />
-    <meta property="og:title" content="CueMinta Studio | Free AI Clip Editor and Livestream Highlight Tool" />
-    <meta property="og:description" content="Free, open-source Windows toolkit for livestream marking, local audio-based highlight detection, clip editing and batch exports. No subscriptions or watermarks." />
-    <meta property="og:url" content="https://dheeraj-6.github.io/cueminta/" />
-    <meta property="og:image" content="https://dheeraj-6.github.io/cueminta/Cue%20Minta%20Windows/screenshots/studio.png" />
-    <meta name="twitter:image" content="https://dheeraj-6.github.io/cueminta/Cue%20Minta%20Windows/screenshots/studio.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="CueMinta Studio | Free AI Clip Editor and Livestream Highlight Tool" />
-    <meta name="twitter:description" content="Free, open-source Windows toolkit for livestream marking, local audio-based highlight detection, clip editing and batch exports. No subscriptions or watermarks." />
-    <title>CueMinta Studio | Free AI Clip Editor and Livestream Highlight Tool</title>
-    <link rel="icon" href="logo.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CueMinta Studio — Free AI Clip Generator &amp; Clipping Software</title>
+    <meta name="description" content="Free, open-source AI clipping software for Windows. Find livestream highlights, edit gaming clips and export Shorts, Reels and TikToks without watermarks.">
+    <meta name="theme-color" content="#17191d">
+    <link rel="canonical" href="https://dheeraj-6.github.io/cueminta/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CueMinta">
+    <meta property="og:title" content="CueMinta Studio — Free AI Clip Generator &amp; Clipping Software">
+    <meta property="og:description" content="Free, open-source AI clipping software for Windows. Find livestream highlights, edit gaming clips and export Shorts, Reels and TikToks without watermarks.">
+    <meta property="og:url" content="https://dheeraj-6.github.io/cueminta/">
+    <meta property="og:image" content="https://dheeraj-6.github.io/cueminta/assets/cueminta-social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="CueMinta Studio editor with gameplay, vertical preview and timeline">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CueMinta Studio — Free AI Clip Generator &amp; Clipping Software">
+    <meta name="twitter:description" content="Free, open-source AI clipping software for Windows. Find livestream highlights, edit gaming clips and export Shorts, Reels and TikToks without watermarks.">
+    <meta name="twitter:image" content="https://dheeraj-6.github.io/cueminta/assets/cueminta-social.jpg">
+    <meta name="twitter:image:alt" content="CueMinta Studio editor with gameplay, vertical preview and timeline">
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"CueMinta Studio","url":"https://dheeraj-6.github.io/cueminta/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 11 x64","description":"A portable editor with local audio-based highlight detection, video layouts and batch exports.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"DHRJ Works"}},{"@type":"WebApplication","name":"CueMinta Web Marker","url":"https://dheeraj-6.github.io/cueminta/#web-marker","applicationCategory":"MultimediaApplication","operatingSystem":"Web browser","description":"A YouTube livestream timestamp marker that runs in a browser.","isAccessibleForFree":true}]}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dheeraj-6.github.io/cueminta/#dhrj-works",
+      "name": "DHRJ Works",
+      "description": "Publisher and maintainer of the CueMinta project.",
+      "url": "https://github.com/dheeraj-6/cueminta",
+      "logo": "https://dheeraj-6.github.io/cueminta/logo.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dheeraj-6.github.io/cueminta/#website",
+      "url": "https://dheeraj-6.github.io/cueminta/",
+      "name": "CueMinta",
+      "alternateName": "Cue Minta",
+      "publisher": {
+        "@id": "https://dheeraj-6.github.io/cueminta/#dhrj-works"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://dheeraj-6.github.io/cueminta/#studio",
+      "name": "CueMinta Studio",
+      "alternateName": "Cue Minta Studio",
+      "url": "https://dheeraj-6.github.io/cueminta/",
+      "description": "Free, open-source AI clipping software for Windows. Find livestream highlights, edit gaming clips and export Shorts, Reels and TikToks without watermarks.",
+      "operatingSystem": "Windows 11 x64",
+      "softwareVersion": "0.1.0",
+      "applicationCategory": "MultimediaApplication",
+      "license": "https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Source%20Code/LICENSE.txt",
+      "screenshot": "https://dheeraj-6.github.io/cueminta/Cue%20Minta%20Windows/screenshots/studio.png",
+      "softwareRequirements": "Microsoft Edge WebView2 Evergreen. FFmpeg and FFprobe for local media workflows.",
+      "publisher": {
+        "@id": "https://dheeraj-6.github.io/cueminta/#dhrj-works"
+      },
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://dheeraj-6.github.io/cueminta/#web-marker",
+      "name": "CueMinta Web Marker",
+      "url": "https://dheeraj-6.github.io/cueminta/#web-marker",
+      "description": "Mark and share timestamp ranges from YouTube livestreams and replays in a browser.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any modern web browser",
+      "browserRequirements": "JavaScript and access to YouTube for playback.",
+      "publisher": {
+        "@id": "https://dheeraj-6.github.io/cueminta/#dhrj-works"
+      },
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
     </script>
   </head>
   <body>
     <div class="shell">
-      <header class="topbar">
-        <a class="brand" href="#" aria-label="CueMinta home"><img class="brand-mark" src="logo.svg" alt="" /><span>CueMinta</span></a>
-        <a class="secondary" href="#web-marker">Open Web Marker</a>
-      </header>
+      <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="./"><img class="brand-mark" src="logo.svg" alt="" width="38" height="38"><span>CueMinta</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="features.html">Features</a>
+        <a href="getting-started.html">Windows setup</a>
+        <a href="#web-marker">Web Marker</a>
+      </nav>
+    </header>
 
-      <main>
+      <main id="main" tabindex="-1">
         <section class="about-card studio-release" id="windows-studio" aria-labelledby="studio-heading">
           <div class="studio-overview">
-            <span class="micro-label">WINDOWS DESKTOP APP</span>
-            <h1 id="studio-heading">CueMinta Studio</h1>
+            <span class="micro-label">CUEMINTA STUDIO FOR WINDOWS</span>
+            <h1 id="studio-heading">Free AI clipping software for content creators</h1>
             <p>Developed by DHRJ Works</p>
-            <p class="intro">Mark, discover, edit and export your best moments.</p>
+            <p class="intro">Mark livestreams, find highlights in local recordings and turn your best moments into clips with CueMinta Studio.</p>
             <div class="studio-actions">
               <a class="primary" id="studio-download" role="link" aria-disabled="true">Download</a>
               <a class="secondary" href="https://github.com/dheeraj-6/cueminta/tree/main/Cue%20Minta%20Source%20Code">View Source Code</a>
             </div>
-            <p class="studio-platform">Windows 11 x64 &middot; Portable &middot; Free &amp; Open Source</p>
-            <p id="studio-download-status" role="status">The portable ZIP is awaiting Windows verification.</p>
+            <p class="studio-platform">Windows 11 x64 &middot; Portable &middot; Open source &middot; No watermarks</p>
+            <p id="studio-download-status" role="status">The v0.1.0 portable ZIP is awaiting Windows verification.</p>
             <p id="studio-release-details" hidden>
               <span id="studio-release-meta"></span>
               <a id="studio-release-notes" href="https://github.com/dheeraj-6/cueminta/releases">Release notes</a>
@@ -54,26 +124,29 @@
             </p>
           </div>
           <figure class="studio-preview">
-            <img src="Cue%20Minta%20Windows/screenshots/studio.png" alt="Clip Studio showing SuperTux gameplay, a vertical crop and the clip timeline" width="2052" height="1242" />
+            <picture>
+              <source type="image/webp" srcset="assets/clip-studio-640.webp 640w, assets/clip-studio-1200.webp 1200w" sizes="(max-width: 750px) 90vw, (max-width: 1280px) 46vw, 580px">
+              <img src="Cue%20Minta%20Windows/screenshots/studio.png" alt="Clip Studio showing SuperTux gameplay, a vertical crop and the clip timeline" width="2052" height="1242" fetchpriority="high" decoding="async">
+            </picture>
             <figcaption>Clip Studio editing a <a href="https://commons.wikimedia.org/wiki/File:SuperTux_level_1_all_coins_run.webm">SuperTux recording by Dabmasterars</a> under GPL-2.0-or-later.</figcaption>
           </figure>
           <div class="studio-links">
             <a href="https://github.com/dheeraj-6/cueminta/releases">GitHub Releases</a>
-            <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/README.md">Portable setup and troubleshooting</a>
-            <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/FEATURES.md">Feature handbook</a>
+            <a href="getting-started.html">Portable Windows setup</a>
+            <a href="features.html">Editing and livestream workflows</a>
             <a href="privacy.html">Privacy</a>
           </div>
         </section>
 
         <section class="studio-features" aria-label="CueMinta Studio features">
-          <article class="about-card"><h2>Mark live moments</h2><p>Use Mini, OBS or your phone to mark highlights. Import markers into Clip Studio when the recording is ready.</p></article>
-          <article class="about-card"><h2>Find highlights locally</h2><p>Smart Scan analyzes audio for noteworthy moments. Preview each suggested range and pick what goes into your edit.</p></article>
-          <article class="about-card"><h2>Edit and export</h2><p>Use nine built-in layouts or save your own templates. Export batches at up to 4K with hardware encoding and automatic CPU fallback.</p></article>
+          <article class="about-card"><h2><a href="features.html#live-marker">Mark livestream highlights</a></h2><p>Use Mini, OBS or your phone to mark highlights. Import markers into Clip Studio when the recording is ready.</p></article>
+          <article class="about-card"><h2><a href="features.html#smart-scan">Find highlights with Smart Scan</a></h2><p>Smart Scan analyzes audio for noteworthy moments. Preview each suggested range and pick what goes into your edit.</p></article>
+          <article class="about-card"><h2><a href="features.html#gaming">Edit and export gaming clips</a></h2><p>Use nine built-in layouts or save your own templates. Export batches at up to 4K with hardware encoding and automatic CPU fallback.</p></article>
         </section>
 
         <section class="hero" id="web-marker">
           <p class="eyebrow">BROWSER-BASED YOUTUBE WEB MARKER</p>
-          <h2>Web Marker</h2>
+          <h2>CueMinta Web Marker</h2>
           <p class="intro">Drop in a YouTube livestream, mark the moments that matter, and leave with a clean list of timestamp ranges.</p>
 
           <form id="load-form" class="url-form">
@@ -89,7 +162,7 @@
         <section class="how-to" aria-labelledby="how-to-title">
           <div class="section-heading">
             <p class="eyebrow">QUICK START</p>
-            <h2 id="how-to-title">How to use CueMinta</h2>
+            <h2 id="how-to-title">How to use Web Marker</h2>
             <p>Go from a live moment to a shareable timestamp list in three simple steps.</p>
           </div>
           <div class="how-grid">
@@ -206,20 +279,21 @@
             <span class="micro-label">ABOUT CUEMINTA</span>
             <h2 id="about-title">A faster way to log live moments</h2>
           </div>
-          <p>CueMinta is a free YouTube livestream timestamp logger. Watch the stream, capture preset or custom ranges, name and edit each moment, then copy, share, email, import, or export the complete timestamp list.</p>
+          <p>CueMinta Web Marker is a free YouTube livestream timestamp marker. Watch the stream, capture preset or custom ranges, name and edit each moment, then copy, share, email, import, or export the complete timestamp list.</p>
         </section>
       </main>
       <footer class="studio-links" aria-label="CueMinta project">
-        <span>Developed by DHRJ Works</span>
-        <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/README.md#faq">FAQ</a>
-        <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Source%20Code/LICENSE.txt">Desktop license</a>
-        <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Source%20Code/release/THIRD-PARTY.md">Third-party notices</a>
-        <a href="https://github.com/dheeraj-6/cueminta/issues">Report an issue</a>
-      </footer>
+      <span>Developed by DHRJ Works</span>
+      <a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/RELEASE-NOTES.md">Release notes</a>
+      <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Source%20Code/LICENSE.txt">Desktop license</a>
+      <a href="https://github.com/dheeraj-6/cueminta/issues">Report an issue</a>
+    </footer>
     </div>
     <div id="toast" class="toast" role="status"></div>
-    <script src="app.js"></script>
-    <script src="studio-downloads.js"></script>
-    <script src="https://www.youtube.com/iframe_api"></script>
+    <script defer src="app.js"></script>
+    <script defer src="studio-downloads.js"></script>
+    <script defer src="https://www.youtube.com/iframe_api"></script>
   </body>
 </html>

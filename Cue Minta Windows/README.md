@@ -1,59 +1,63 @@
 # CueMinta Studio for Windows
 
-Free portable Windows 11 x64 software by **DHRJ Works**. Uses Microsoft Edge WebView2 Evergreen. Local editing requires separately installed FFmpeg.
+CueMinta Studio is a free portable Windows 11 x64 editor and livestream marker by **DHRJ Works**. The original desktop source is GPL-3.0-only. Use it for personal or commercial projects under the applicable licenses.
 
-## Run CueMinta Studio
+## Download and open
 
-1. Download **CueMinta-Studio-Windows-x64.zip**.
-2. Extract all files.
-3. Open **CueMinta Studio.exe**.
-4. Complete the one-time FFmpeg setup.
-5. Start using CueMinta Studio.
+[Check the current download status](https://dheeraj-6.github.io/cueminta/#windows-studio) or visit [GitHub Releases](https://github.com/dheeraj-6/cueminta/releases). The direct ZIP link appears when a verified Windows release is public.
 
-The [website download button](https://dheeraj-6.github.io/cueminta/#windows-studio) will link to the ZIP after clean Windows verification.
+1. Download **CueMinta-Studio-Windows-x64.zip** and **SHA256SUMS.txt** from the same release.
+2. Verify the checksum and use **Extract All** to extract the entire ZIP.
+3. Open **CueMinta Studio.exe** from the extracted folder, with all its companion files beside it. The app is portable and opens without an installation wizard.
+4. Follow the one-time FFmpeg setup for local editing, Smart Scan and exports.
+5. Open **Live Marker** or **Clip Studio** to get started.
+
+## System requirements
+
+Windows 11 x64 on a 64-bit Intel or AMD PC with Microsoft Edge WebView2 Evergreen. A dedicated GPU is optional. Allow room for the app, source footage, temporary preview files and exports.
 
 ## FFmpeg setup
 
-If setup appears, download the Windows **release essentials ZIP** from [Gyan](https://www.gyan.dev/ffmpeg/builds/), extract it, and choose the `bin` folder containing both FFmpeg executables. The same setup is in **Settings → FFmpeg**. Live Marker works before local editing is set up.
+1. Download the Windows **release essentials ZIP** from [Gyan’s FFmpeg builds](https://www.gyan.dev/ffmpeg/builds/).
+2. Extract the whole archive. Open its **bin** folder and confirm it contains **ffmpeg.exe** and **ffprobe.exe**.
+3. Select that **bin** folder in CueMinta’s first-launch setup. CueMinta tests the tools and remembers the selected folder. To retest or change it, open **Settings → FFmpeg**.
+
+CueMinta can detect existing compatible tools. If you skip setup, **Live Marker** is still available. [Web Marker in your browser](https://dheeraj-6.github.io/cueminta/#web-marker) also works without FFmpeg.
+
+## Create and manage clips
+
+- **Mark a stream.** Paste an embeddable YouTube live or replay link in Live Marker. Choose preset or custom timestamps. Open Mini to mark from a compact window, and click the tray icon to show Mini again if you hide it.
+- **Edit a local recording.** Open **Clip Studio → Import recording**. Use Edit clip to set start and end, or open Smart Scan and analyze an audio track. Play and approve suggestions before adding them to drafts.
+- **Export.** Select a layout, aspect ratio and resolution, then click **Export clip** and choose a destination. Watch progress in **Export Queue**. Use **My Clips** to find, preview, open the folder for or re-edit an export.
+- **Pair OBS or a phone.** Use **Settings → OBS integration** to connect to your OBS WebSocket port. Use **Settings → Phone remote** to start pairing and scan the QR code from a phone on the same network. Keep the pairing link private.
+
+[Full feature handbook](FEATURES.md) · [Gaming and short-form workflows](https://dheeraj-6.github.io/cueminta/features.html)
 
 ## Windows security and checksums
 
-CueMinta Studio.exe is unsigned. Download only from the [official releases](https://github.com/dheeraj-6/cueminta/releases) and compare the ZIP to SHA256SUMS.txt from the same release. Keep Windows protections enabled.
+CueMinta Studio.exe is unsigned. Obtain it from the official GitHub release and compare the ZIP’s SHA-256 with **SHA256SUMS.txt** from the same release. You can display the hash in PowerShell from the download folder with this command.
 
-- SmartScreen evaluates download and app reputation. Windows may warn about an unfamiliar executable. [Microsoft SmartScreen guidance](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)
-- Smart App Control can block an unsigned app when it cannot verify its reputation. View its status under Windows Security > App & browser control > Smart App Control settings. Recent updates can allow re-enabling it. Availability varies by configuration and returning to Evaluation can require resetting or reinstalling Windows. A trusted signed release may be necessary if your PC blocks this build. [Microsoft Smart App Control FAQ](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
-- Defender Antivirus scans files for threats. A clean scan or a matching checksum does not establish Windows trust. [Microsoft Windows Security guidance](https://support.microsoft.com/en-us/windows/security/windows-security/app-browser-control-in-the-windows-security-app)
-
-To check the downloaded ZIP in PowerShell, run:
-
-```powershell
+~~~powershell
 Get-FileHash -Algorithm SHA256 .\CueMinta-Studio-Windows-x64.zip
-```
+~~~
 
-The current source starts FFmpeg and FFprobe directly for exports. Earlier test builds used an unsigned PowerShell script that could be blocked after a browser download. Developer build scripts are still subject to PowerShell policy.
+- **SmartScreen** may warn about unfamiliar downloads. A checksum confirms file integrity, and Windows makes its own trust decision. [Microsoft SmartScreen guidance](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)
+- **Smart App Control** or organizational policy may block an unsigned executable. View Smart App Control under **Windows Security → App & browser control**. Keep security protections enabled. [Microsoft Smart App Control FAQ](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
 
 ## Update or remove CueMinta Studio
 
-Use **Settings → About CueMinta Studio → Check for updates**. When a newer ZIP is available, CueMinta can download and verify it. Exit CueMinta, extract the update into a fresh folder, and open **CueMinta Studio.exe** there. Settings and projects stay under `%LOCALAPPDATA%\CueMinta Studio`.
+In **Settings → About CueMinta Studio**, click **Check for updates**. If a newer portable ZIP is available, confirm the download, wait for verification, close CueMinta, then extract the update to a fresh folder and open it there. The updater leaves the downloaded program unopened.
 
-To remove the app, exit from the tray and remove the extracted program folder. Keep any recordings, exports, and app data you want to retain.
+Projects, settings and FFmpeg selection are stored under **%LOCALAPPDATA%\CueMinta Studio**. Exit through the tray before removing the extracted program folder. Keep your recordings, exports and app data if you plan to use them again. Back up projects before clearing app data.
 
-## Learn more
+## Troubleshoot
 
-- [Desktop features and workflows](FEATURES.md)
-- [Release notes](RELEASE-NOTES.md)
-- [Clean Windows verification checklist](TEST-CHECKLIST.md)
-- [GPL-3.0 license](../Cue%20Minta%20Source%20Code/LICENSE.txt)
-- [Third-party notices](../Cue%20Minta%20Source%20Code/release/THIRD-PARTY.md)
+| Problem | What to check |
+| --- | --- |
+| Clip Studio says FFmpeg is unavailable | Choose the folder with both executables and retest in Settings. |
+| YouTube player cannot load | Confirm the link is available and the video allows embedding. |
+| A manual GPU export fails | Try **Automatic** or **CPU**. Automatic tests compatibility and can retry on CPU. |
+| Export folder is missing or full | Choose an existing folder with available disk space. |
+| No public download is shown | Check [release availability](https://github.com/dheeraj-6/cueminta/releases) and [release notes](RELEASE-NOTES.md). |
 
-## Privacy
-
-Recordings, projects, Smart Scan results and exports stay on your computer. Embedded playback contacts YouTube, updates contact GitHub, and phone pairing uses your local network. Use **Settings → Privacy** for data and cache controls.
-
-## FAQ
-
-- **Can I use CueMinta without OBS?** Yes. Use Live Marker or import a recording directly.
-- **Why will a YouTube video not play?** The video must allow embedding and be available to you.
-- **Where are export defaults?** Open **Settings → Export defaults**.
-- **Will editing change my original recording?** Studio saves edit settings and creates exports in the chosen destination.
-- **Where do I report a problem?** Use [GitHub Issues](https://github.com/dheeraj-6/cueminta/issues) and omit private recordings, paths, and credentials.
+[FAQ](https://dheeraj-6.github.io/cueminta/faq.html) · [Privacy](https://dheeraj-6.github.io/cueminta/privacy.html) · [Report a problem](https://github.com/dheeraj-6/cueminta/issues)
