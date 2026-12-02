@@ -13,7 +13,7 @@ using System.Web.Script.Serialization;
 
 internal sealed class StudioUpdates
 {
-    const long MaxInstallerBytes = 1024L * 1024 * 1024;
+    const long MaxArchiveBytes = 1024L * 1024 * 1024;
     static readonly Regex StableTag = new Regex(@"^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$");
     static readonly Regex DigestPattern = new Regex(@"^sha256:([a-fA-F0-9]{64})$");
 
@@ -26,7 +26,7 @@ internal sealed class StudioUpdates
     internal sealed class Release
     {
         internal string Version, Sha256;
-        internal Uri Installer;
+        internal Uri Archive;
         internal long Size;
         internal bool Available, Published;
     }
@@ -76,17 +76,17 @@ internal sealed class StudioUpdates
         foreach (var entry in entries)
         {
             var asset = entry as Dictionary<string, object>;
-            if (asset == null || StringValue(asset, "name") != ReleaseInfo.Installer ||
+            if (asset == null || StringValue(asset, "name") != ReleaseInfo.PortableAsset ||
                 StringValue(asset, "state") != "uploaded") continue;
 
-            var expected = new Uri(ReleaseInfo.ReleasesUrl + "/download/" + tag + "/" + ReleaseInfo.Installer);
+            var expected = new Uri(ReleaseInfo.ReleasesUrl + "/download/" + tag + "/" + ReleaseInfo.PortableAsset);
             var digest = DigestPattern.Match(StringValue(asset, "digest"));
             long size;
             if (StringValue(asset, "browser_download_url") != expected.AbsoluteUri || !digest.Success ||
                 !long.TryParse(StringValue(asset, "size"), NumberStyles.None, CultureInfo.InvariantCulture, out size) ||
-                size <= 0 || size > MaxInstallerBytes) continue;
+                size <= 0 || size > MaxArchiveBytes) continue;
 
-            result.Installer = expected;
+            result.Archive = expected;
             result.Sha256 = digest.Groups[1].Value;
             result.Size = size;
             break;
@@ -96,18 +96,18 @@ internal sealed class StudioUpdates
 
     internal static async Task<string> Download(Release release, string dataDirectory)
     {
-        if (release == null || !release.Available || release.Installer == null)
-            throw new InvalidOperationException("Check for an update with a verified installer first.");
+        if (release == null || !release.Available || release.Archive == null)
+            throw new InvalidOperationException("Check for an update with a verified ZIP archive first.");
 
         string directory = Path.Combine(dataDirectory, "Updates");
         Directory.CreateDirectory(directory);
         string partial = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".part");
-        string finished = Path.Combine(directory, "CueMinta-Studio-" + release.Version + "-Setup-x64.exe");
+        string finished = Path.Combine(directory, "CueMinta-Studio-" + release.Version + "-Windows-x64.zip");
         try
         {
             await Task.Run(async delegate
             {
-                var uri = release.Installer;
+                var uri = release.Archive;
                 for (int redirect = 0; redirect < 5; redirect++)
                 {
                     if (!TrustedDownload(uri)) throw new IOException("GitHub redirected to an unexpected download location.");
@@ -125,20 +125,20 @@ internal sealed class StudioUpdates
                         }
                         if (response.StatusCode != HttpStatusCode.OK ||
                             (response.ContentLength >= 0 && response.ContentLength != release.Size))
-                            throw new IOException("The installer download size does not match the release.");
+                            throw new IOException("The ZIP archive download size does not match the release.");
                         using (var input = response.GetResponseStream())
                         using (var output = new FileStream(partial, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                             await CopyVerified(input, output, release.Size, release.Sha256, request).ConfigureAwait(false);
                         return;
                     }
                 }
-                throw new IOException("The installer download exceeded the GitHub redirect limit.");
+                throw new IOException("The ZIP archive download exceeded the GitHub redirect limit.");
             });
 
             // Retain Windows internet-origin checks when the user opens the downloaded file.
             MarkInternetOrigin(partial);
             if (File.Exists(finished))
-                finished = Path.Combine(directory, "CueMinta-Studio-" + release.Version + "-" + Guid.NewGuid().ToString("N") + "-Setup-x64.exe");
+                finished = Path.Combine(directory, "CueMinta-Studio-" + release.Version + "-" + Guid.NewGuid().ToString("N") + "-Windows-x64.zip");
             File.Move(partial, finished);
             return finished;
         }
@@ -156,7 +156,7 @@ internal sealed class StudioUpdates
     {
         using (var handle = CreateFile(path + ":Zone.Identifier", 0x40000000, 0, IntPtr.Zero, 2, 0x80, IntPtr.Zero))
         {
-            if (handle.IsInvalid) throw new IOException("Could not preserve the installer's Windows internet-origin information.",
+            if (handle.IsInvalid) throw new IOException("Could not preserve the archive's Windows internet-origin information.",
                 new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error()));
             using (var stream = new FileStream(handle, FileAccess.Write))
             using (var writer = new StreamWriter(stream, System.Text.Encoding.ASCII))
@@ -177,13 +177,13 @@ internal sealed class StudioUpdates
                     await Deadline(request, read, 30000).ConfigureAwait(false);
                 if (count == 0) break;
                 written += count;
-                if (written > size) throw new IOException("The installer exceeds the release size.");
+                if (written > size) throw new IOException("The ZIP archive exceeds the release size.");
                 sha.TransformBlock(buffer, 0, count, buffer, 0);
                 await output.WriteAsync(buffer, 0, count).ConfigureAwait(false);
             }
             sha.TransformFinalBlock(new byte[0], 0, 0);
             if (written != size || !String.Equals(BitConverter.ToString(sha.Hash).Replace("-", ""), digest, StringComparison.OrdinalIgnoreCase))
-                throw new IOException("The installer failed SHA-256 or size verification.");
+                throw new IOException("The ZIP archive failed SHA-256 or size verification.");
         }
     }
 

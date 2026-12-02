@@ -2017,7 +2017,7 @@ $("#update-check").onclick=async()=>{
     if(!result.published)status.textContent="No public release is available yet.";
     else if(!result.available)status.textContent="No newer version of CueMinta Studio is available.";
     else if(result.downloadable)status.textContent="Version "+result.version+" is available.";
-    else status.textContent="Version "+result.version+" is available on GitHub. A verifiable installer is unavailable.";
+    else status.textContent="Version "+result.version+" is available on GitHub. A verifiable portable ZIP is unavailable.";
   }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
 };
 $("#update-download").onclick=async()=>{
@@ -2028,7 +2028,7 @@ $("#update-download").onclick=async()=>{
   status.textContent="Ready to download after confirmation.";
   try{
     const path=await call("downloadUpdate");
-    status.textContent=path?"Installer SHA-256 verified. Open Downloads to review and run Setup.":previous;
+    status.textContent=path?"ZIP SHA-256 verified. Open downloads, extract the ZIP to a new folder, and open CueMinta Studio.exe.":previous;
     if(path)$("#update-folder").hidden=false;
   }catch(e){status.textContent=e.message;}finally{button.disabled=false;check.disabled=false;}
 };

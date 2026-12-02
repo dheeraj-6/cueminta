@@ -10,7 +10,7 @@ internal static class ReleaseChecks
         if (!condition) throw new InvalidOperationException(message);
     }
 
-    static string Json(string tag, string url, string digest, long size, bool prerelease = false)
+    static string Json(string tag, string url, string digest, long size, bool prerelease = false, string assetName = null)
     {
         return new JavaScriptSerializer().Serialize(new
         {
@@ -19,7 +19,7 @@ internal static class ReleaseChecks
             draft = false,
             assets = new[]
             {
-                new { name = ReleaseInfo.Installer, state = "uploaded", browser_download_url = url, digest, size }
+                new { name = assetName ?? ReleaseInfo.PortableAsset, state = "uploaded", browser_download_url = url, digest, size }
             }
         });
     }
@@ -42,19 +42,21 @@ internal static class ReleaseChecks
         string hash;
         using (var sha = SHA256.Create()) hash = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "");
         const string newer = "v1.2.3";
-        string url = ReleaseInfo.ReleasesUrl + "/download/" + newer + "/" + ReleaseInfo.Installer;
+        string url = ReleaseInfo.ReleasesUrl + "/download/" + newer + "/" + ReleaseInfo.PortableAsset;
         string digest = "sha256:" + hash;
         var available = StudioUpdates.Parse(Json(newer, url, digest, bytes.Length));
-        Require(available.Published && available.Available && available.Installer != null && available.Sha256 == hash,
+        Require(available.Published && available.Available && available.Archive != null && available.Sha256 == hash,
             "A valid stable release was not accepted.");
         var current = StudioUpdates.Parse(Json("v" + ReleaseInfo.Version, url, digest, bytes.Length));
-        Require(current.Published && !current.Available && current.Installer == null, "The installed version was offered.");
-        Require(StudioUpdates.Parse(Json(newer, url, "", bytes.Length)).Installer == null, "An unverifiable installer was offered.");
-        Require(StudioUpdates.Parse(Json(newer, url, digest, 0)).Installer == null, "An empty installer was offered.");
-        Require(StudioUpdates.Parse(Json(newer, "https://example.org/file.exe", digest, bytes.Length)).Installer == null,
-            "An installer outside the configured repository was offered.");
-        Require(StudioUpdates.Parse(Json(newer, url.Replace(ReleaseInfo.Repository, "other-org/other-repo"), digest, bytes.Length)).Installer == null,
-            "An installer from another GitHub repository was offered.");
+        Require(current.Published && !current.Available && current.Archive == null, "The installed version was offered.");
+        Require(StudioUpdates.Parse(Json(newer, url, "", bytes.Length)).Archive == null, "An unverifiable ZIP archive was offered.");
+        Require(StudioUpdates.Parse(Json(newer, url, digest, 0)).Archive == null, "An empty ZIP archive was offered.");
+        Require(StudioUpdates.Parse(Json(newer, "https://example.org/file.zip", digest, bytes.Length)).Archive == null,
+            "A ZIP archive outside the configured repository was offered.");
+        Require(StudioUpdates.Parse(Json(newer, url.Replace(ReleaseInfo.Repository, "other-org/other-repo"), digest, bytes.Length)).Archive == null,
+            "A ZIP archive from another GitHub repository was offered.");
+        Require(StudioUpdates.Parse(Json(newer, url, digest, bytes.Length, false, "CueMinta-Studio-Setup-x64.exe")).Archive == null,
+            "The updater accepted an installer instead of a portable ZIP.");
         bool prereleaseRejected = false;
         try { StudioUpdates.Parse(Json(newer, url, digest, bytes.Length, true)); }
         catch (IOException) { prereleaseRejected = true; }
@@ -71,9 +73,9 @@ internal static class ReleaseChecks
                 .GetAwaiter().GetResult();
             Require(output.Length == bytes.Length, "The valid payload was truncated.");
         }
-        RejectIntegrity(bytes, bytes.Length, new string('0', 64), "A corrupt installer was accepted.");
-        RejectIntegrity(bytes, bytes.Length - 1, hash, "An oversized installer was accepted.");
-        RejectIntegrity(bytes, bytes.Length + 1, hash, "A truncated installer was accepted.");
+        RejectIntegrity(bytes, bytes.Length, new string('0', 64), "A corrupt ZIP archive was accepted.");
+        RejectIntegrity(bytes, bytes.Length - 1, hash, "An oversized ZIP archive was accepted.");
+        RejectIntegrity(bytes, bytes.Length + 1, hash, "A truncated ZIP archive was accepted.");
 
         string partial = Path.GetTempFileName();
         string finished = partial + ".verified";

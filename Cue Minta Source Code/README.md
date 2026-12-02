@@ -30,13 +30,12 @@ Clone the repository and open Windows PowerShell 5.1 in **Cue Minta Source Code*
 .\Build-Release.ps1 -Version 0.1.0 -Candidate
 ```
 
-Run `dist\release-0.1.0\app\CueMinta Studio.exe` to test. The candidate installer and portable ZIP are in `dist\release-0.1.0\local-test-only`. The build never publishes assets.
+Run `dist\release-0.1.0\app\CueMinta Studio.exe` to test. The candidate portable ZIP is in `dist\release-0.1.0\local-test-only`. The build never publishes assets.
 
 For a development build with your own dependencies, extract WebView2 SDK and QRCoder packages using the layouts in `release/dependencies.json`. Supply a directory containing both FFmpeg executables. The FFmpeg build needs libx264 and a scale filter with `reset_sar`.
 
 ```powershell
 .\Build-Studio.ps1 -ToolsDirectory C:\Tools\FFmpeg\bin -WebViewSdk C:\Tools\WebView2-SDK -QrSdk C:\Tools\QRCoder
-.\Build-Installer.ps1 -UseWindowsRuntime
 ```
 
 ## Test
@@ -52,7 +51,7 @@ Run `node --test tests/app.test.cjs` from the repository root to test Web Marker
 
 ## Release
 
-Use [the release build guide](release/README.md) to build the release with external FFmpeg. Setup and portable packages omit both FFmpeg executables. It produces Setup, portable ZIP, notices and checksums. Use the Git commit for the approved source when tagging the release. See the [code signing policy](SIGNING.md) for future SignPath approval.
+Use [the release build guide](release/README.md) to build the release with external FFmpeg. The portable ZIP omits both FFmpeg executables. It produces the portable ZIP, notices and checksums. Use the Git commit for the approved source when tagging the release. See the [code signing policy](SIGNING.md) for future SignPath approval.
 
 The desktop source is [GPL-3.0-only](LICENSE.txt). See [third-party notices](release/THIRD-PARTY.md) and [FFmpeg provenance](release/FFmpeg-Provenance.md). Linked components and models retain their respective licenses.
 

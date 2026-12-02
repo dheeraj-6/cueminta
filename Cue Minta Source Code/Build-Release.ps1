@@ -57,8 +57,7 @@ $inputs = Join-Path $root 'inputs'
 $app = Join-Path $root 'app'
 $payload = Join-Path $root $(if ($Candidate) { 'local-test-only' } else { 'release-assets' })
 $public = Join-Path $root 'public-repo'
-$winget = Join-Path $root 'winget'
-New-Item -ItemType Directory -Force -Path $inputs,$payload,$public,$winget | Out-Null
+New-Item -ItemType Directory -Force -Path $inputs,$payload,$public | Out-Null
 Copy-DependencyFiles $assets.webview (Join-Path $inputs 'webview')
 Copy-DependencyFiles $assets.qrcoder (Join-Path $inputs 'qrcoder')
 $compilerArchive = Open-Dependency $assets.compiler
@@ -87,8 +86,6 @@ Copy-Item -LiteralPath $qrLicense -Destination (Join-Path $licenses 'QRCoder-LIC
 if (Get-ChildItem -LiteralPath $app -Recurse -File | Where-Object Name -in 'ffmpeg.exe','ffprobe.exe') {
     throw 'Release packages must omit both FFmpeg and FFprobe.'
 }
-$installer = Join-Path $payload 'CueMinta-Studio-Setup-x64.exe'
-& (Join-Path $PSScriptRoot 'Build-Installer.ps1') -BuildDirectory $app -Output $installer -UseWindowsRuntime -Compiler $compiler -Metadata $metadata -Deterministic
 $portable = Join-Path $payload 'CueMinta-Studio-Windows-x64.zip'
 $zip = [IO.Compression.ZipFile]::Open($portable, [IO.Compression.ZipArchiveMode]::Create)
 try {
@@ -109,17 +106,16 @@ try {
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'release\THIRD-PARTY.md') -Destination (Join-Path $payload 'THIRD-PARTY-NOTICES.txt')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'release\README.public.md') -Destination (Join-Path $public 'README.md')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LICENSE.txt'), (Join-Path $PSScriptRoot 'release\THIRD-PARTY.md') -Destination $public
-$installerHash = (Get-FileHash -LiteralPath $installer).Hash
+$portableHash = (Get-FileHash -LiteralPath $portable).Hash
 $checksums = foreach ($file in Get-ChildItem -LiteralPath $payload -File | Sort-Object Name) {
     '{0}  {1}' -f (Get-FileHash -LiteralPath $file.FullName).Hash.ToLowerInvariant(), $file.Name
 }
 [IO.File]::WriteAllLines((Join-Path $payload 'SHA256SUMS.txt'), [string[]]$checksums, [Text.Encoding]::ASCII)
-& (Join-Path $PSScriptRoot 'release\Write-WinGetManifest.ps1') -Directory $winget -Version $Version -Repository $Repository -Sha256 $installerHash
 [pscustomobject]@{
     Version = $Version
     Repository = $Repository
     Candidate = [bool]$Candidate
-    Installer = $installer
-    Bytes = (Get-Item -LiteralPath $installer).Length
-    Sha256 = $installerHash
+    PortableZip = $portable
+    Bytes = (Get-Item -LiteralPath $portable).Length
+    Sha256 = $portableHash
 } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $root 'build-result.json') -Encoding UTF8

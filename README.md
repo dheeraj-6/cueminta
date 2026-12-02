@@ -4,9 +4,9 @@
 
 CueMinta Studio is a free Windows desktop app by **DHRJ Works** for marking YouTube highlights and turning local recordings into clips. [Open the official website and Web Marker](https://dheeraj-6.github.io/cueminta/).
 
-**Windows installer · Coming Soon** · **Portable ZIP · Coming Soon** · [View desktop source](Cue%20Minta%20Source%20Code/) · [Report an issue](https://github.com/dheeraj-6/cueminta/issues)
+[Download for Windows](https://dheeraj-6.github.io/cueminta/#windows-studio) · [View desktop source](Cue%20Minta%20Source%20Code/) · [Report an issue](https://github.com/dheeraj-6/cueminta/issues)
 
-The desktop source is public. The Windows release is awaiting clean Windows 11 verification. The release page will list the installer and portable ZIP after approval.
+The desktop source is public. The Windows release is awaiting clean Windows 11 verification. The website will link directly to the portable ZIP after verification.
 
 ## Two ways to use CueMinta
 
@@ -19,9 +19,19 @@ The desktop source is public. The Windows release is awaiting clean Windows 11 v
 
 Install FFmpeg separately for local editing, Smart Scan and exports. On first launch, CueMinta checks for compatible tools and offers setup if they are missing. See the [FFmpeg setup steps](Cue%20Minta%20Windows/README.md#set-up-ffmpeg-for-local-editing). Live Marker is available before setup.
 
+## Run on Windows
+
+1. Download **CueMinta-Studio-Windows-x64.zip**.
+2. Extract all files.
+3. Open **CueMinta Studio.exe**.
+4. Complete the one-time FFmpeg setup.
+5. Start using CueMinta Studio.
+
+CueMinta Studio.exe is unsigned. Windows may warn about it or block it.
+
 ## Get started
 
-See the [Windows guide](Cue%20Minta%20Windows/README.md) for checksum verification, installation and portable use. In Studio, choose **Live Marker** to paste a YouTube URL, or **Clip Studio** to import a recording, choose a range and confirm an export. The [feature handbook](Cue%20Minta%20Windows/FEATURES.md) covers local analysis, editing and batch export.
+See the [Windows guide](Cue%20Minta%20Windows/README.md) for checksum verification and portable setup. In Studio, choose **Live Marker** to paste a YouTube URL, or **Clip Studio** to import a recording, choose a range and confirm an export. The [feature handbook](Cue%20Minta%20Windows/FEATURES.md) covers local analysis, editing and batch export.
 
 Local recording analysis, projects and exports stay on your computer. Embedded YouTube playback connects to YouTube. Phone pairing uses your local network. An update check contacts GitHub when requested. Read the [privacy information](Cue%20Minta%20Windows/README.md#privacy).
 

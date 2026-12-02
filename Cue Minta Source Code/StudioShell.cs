@@ -511,7 +511,7 @@ internal sealed partial class StudioShell : Form
                     checkedRelease = null;
                     checkedRelease = await StudioUpdates.Check();
                     data = new { available = checkedRelease.Available, version = checkedRelease.Version,
-                        published = checkedRelease.Published, downloadable = checkedRelease.Installer != null };
+                        published = checkedRelease.Published, downloadable = checkedRelease.Archive != null };
                     break;
                 case "downloadUpdate":
                     data = await DownloadConfirmedUpdate();
@@ -586,14 +586,14 @@ internal sealed partial class StudioShell : Form
     async Task<string> DownloadConfirmedUpdate()
     {
         var release = checkedRelease;
-        if (updateDownloading || release == null || release.Installer == null)
-            throw new InvalidOperationException("Check for an update with an installer first.");
+        if (updateDownloading || release == null || release.Archive == null)
+            throw new InvalidOperationException("Check for an update with a verified portable ZIP first.");
 
         updateDownloading = true;
         try
         {
             if (MessageBox.Show(this, "Download CueMinta Studio " + release.Version +
-                " from GitHub and verify its SHA-256 checksum? You can review and run Setup yourself.",
+                " portable ZIP from GitHub and verify its SHA-256 checksum? Extract it to a new folder and open CueMinta Studio.exe.",
                 "Download CueMinta Studio update", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) != DialogResult.OK)
                 return null;
             return await StudioUpdates.Download(release, Data);

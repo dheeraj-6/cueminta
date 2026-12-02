@@ -10,7 +10,7 @@ internal static class ReleaseInfo
 {
     internal const string Version = "0.1.0";
     internal const string Repository = "dheeraj-6/cueminta";
-    internal const string Installer = "CueMinta-Studio-Setup-x64.exe";
+    internal const string PortableAsset = "CueMinta-Studio-Windows-x64.zip";
     internal const string Publisher = "DHRJ Works";
     internal static string ReleasesUrl { get { return "https://github.com/" + Repository + "/releases"; } }
 }

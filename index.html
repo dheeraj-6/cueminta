@@ -177,15 +177,16 @@
             <h2 id="studio-heading">CueMinta Studio</h2>
             <p>Developed by DHRJ Works. Free for Windows 11 x64.</p>
             <p>Mark highlights with Mini, OBS or your phone. Import a local recording, review Smart Scan suggestions, trim a clip, choose a layout and export up to 4K.</p>
-            <p>Local recording editing requires a separate FFmpeg installation. Follow first-launch setup or open the installation guide. Live Marker works before FFmpeg setup.</p>
+            <p>Extract the portable ZIP and open CueMinta Studio.exe. Follow first-launch setup to configure FFmpeg for local editing. Live Marker is available before FFmpeg setup.</p>
             <div class="studio-actions">
-              <button type="button" class="primary" id="studio-download" aria-haspopup="dialog">Download</button>
+              <a class="primary" id="studio-download" aria-disabled="true">Download</a>
               <a class="secondary" href="https://github.com/dheeraj-6/cueminta/tree/main/Cue%20Minta%20Source%20Code">View Source Code</a>
             </div>
+            <p id="studio-download-status" role="status">The unsigned portable ZIP will be available after Windows verification.</p>
           </div>
           <img src="Cue%20Minta%20Windows/screenshots/studio.png" alt="CueMinta Studio editor with a synthetic recording" loading="lazy" />
           <div class="studio-links">
-            <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/README.md">Get started, install, or troubleshoot</a>
+            <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/README.md">Portable setup and troubleshooting</a>
             <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/FEATURES.md">Features and workflows</a>
             <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/README.md#privacy">Privacy</a>
             <a href="https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/README.md#faq">FAQ</a>
@@ -198,18 +199,6 @@
         </section>
       </main>
     </div>
-    <dialog class="studio-download-dialog" id="studio-download-dialog" aria-labelledby="studio-download-title">
-      <div class="studio-dialog-heading">
-        <h2 id="studio-download-title">Download CueMinta Studio</h2>
-        <form method="dialog"><button type="submit" class="secondary" autofocus>Close</button></form>
-      </div>
-      <p id="studio-download-status" role="status">Windows downloads are currently unavailable.</p>
-      <div class="studio-download-options">
-        <a id="studio-installer" aria-disabled="true">Windows Installer (Recommended)</a>
-        <a id="studio-portable" aria-disabled="true">Portable ZIP</a>
-      </div>
-      <p>The initial release is unsigned. SmartScreen may warn and Smart App Control may block it.</p>
-    </dialog>
     <div id="toast" class="toast" role="status"></div>
     <script src="app.js"></script>
     <script src="studio-downloads.js"></script>

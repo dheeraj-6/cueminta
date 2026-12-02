@@ -1,7 +1,7 @@
 # CueMinta Studio third-party notices
 
 CueMinta Studio is licensed under GPL-3.0-only. The components
-below retain their respective licenses. Installation copies include the license
+below retain their respective licenses. Portable copies include the license
 and notice files under `licenses` and `ui/smart-scan-models`.
 
 | Component | Version or source | License and attribution |
@@ -15,4 +15,4 @@ and notice files under `licenses` and `ui/smart-scan-models`.
 | ONNX Runtime Web | [1.22.0](https://github.com/microsoft/onnxruntime/tree/v1.22.0) | MIT. Copyright Microsoft Corporation. See the bundled ONNX Runtime third-party notices, which also cover its WebAssembly build. |
 
 Build tooling is used to generate the application. The C# compiler, its NuGet
-package, and the WebView2 SDK development files are excluded from the installer.
+package, and the WebView2 SDK development files are excluded from the portable ZIP.

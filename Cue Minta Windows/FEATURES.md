@@ -16,7 +16,7 @@ CueMinta Studio is a Windows 11 x64 desktop app for marking YouTube streams and 
 
 ## Get started
 
-See the [Windows guide](README.md) for installation, updates and troubleshooting. Install FFmpeg separately for the local editing and export workflows below.
+See the [Windows guide](README.md) for portable setup, updates and troubleshooting. Install FFmpeg separately for the local editing and export workflows below.
 
 Open **Overview**, then choose **Live Marker** to mark moments in a YouTube stream or **Clip Studio** to work with a local video.
 
