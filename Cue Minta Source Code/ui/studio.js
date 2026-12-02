@@ -165,21 +165,39 @@ function requireMediaTools(){
 mediaSetup.addEventListener("close",()=>save("media-setup-seen",true));
 $("#media-setup-later").onclick=()=>{mediaSetup.close();go("marker");};
 $("#show-media-setup").onclick=$("#studio-media-setup").onclick=showMediaSetup;
-for(const [id,action] of [
-  ["choose-media-tools","chooseMediaTools"],["clear-media-tools","clearMediaTools"],
-  ["media-setup-choose","chooseMediaTools"],["media-setup-retry","retryMediaTools"]
-]){
+let mediaSetupConfigured=false;
+let mediaSetupBusy=false;
+const mediaSetupActions={
+  "media-setup-download":"downloadMediaTools",
+  "media-setup-retry":"retryMediaTools",
+  "media-setup-choose":"chooseMediaTools",
+  "choose-media-tools":"chooseMediaTools",
+  "clear-media-tools":"clearMediaTools"
+};
+function setMediaSetupMessage(message){
+  $("#media-setup-result").textContent=$("#media-tools-status").textContent=message;
+}
+for(const [id,action] of Object.entries(mediaSetupActions)){
   $("#"+id).onclick=async()=>{
-    const control=$("#"+id);
-    control.disabled=true;
-    $("#media-setup-result").textContent="Checking FFmpeg compatibility…";
-    try{await call(action);await refreshStatus();if(mediaToolsReady&&mediaSetup.open)mediaSetup.close();}
-    catch(e){$("#media-setup-result").textContent=e.message;error(e);}
-    finally{control.disabled=id==="clear-media-tools"&&!mediaSetupConfigured;}
+    if(mediaSetupBusy)return;
+    mediaSetupBusy=true;
+    for(const button of Object.keys(mediaSetupActions))$("#"+button).disabled=true;
+    setMediaSetupMessage(action==="downloadMediaTools"?"Preparing FFmpeg download…":"Checking FFmpeg compatibility…");
+    try{
+      await call(action);
+      await refreshStatus(false,true);
+      if(mediaToolsReady&&mediaSetup.open)mediaSetup.close();
+    }catch(e){
+      setMediaSetupMessage(e.message);
+      error(e);
+    }finally{
+      mediaSetupBusy=false;
+      for(const button of Object.keys(mediaSetupActions))
+        $("#"+button).disabled=button==="clear-media-tools"&&!mediaSetupConfigured;
+    }
   };
 }
-let mediaSetupConfigured=false;
-async function refreshStatus(firstLaunch=false){
+async function refreshStatus(firstLaunch=false,showSetupResult=false){
   try{
     const s=await call("status");
     $("#obs-state").textContent=s.obs?"OBS is open. CueMinta limits export processing threads.":"OBS isn’t running.";
@@ -187,9 +205,9 @@ async function refreshStatus(firstLaunch=false){
     $("#launch-at-login").checked=s.startup;
     mediaToolsReady=s.tools;
     mediaSetupConfigured=s.mediaToolsConfigured;
-    $("#clear-media-tools").disabled=!mediaSetupConfigured;
+    $("#clear-media-tools").disabled=mediaSetupBusy||!mediaSetupConfigured;
     const message=s.tools?"FFmpeg and FFprobe "+s.mediaToolsVersion+" are ready.":s.mediaToolsMessage;
-    $("#media-tools-status").textContent=$("#media-setup-result").textContent=message;
+    if(!mediaSetupBusy||showSetupResult)setMediaSetupMessage(message);
     $("#studio-media-detail").textContent=message;
     $("#studio-media-notice").hidden=s.tools;
     for(const id of ["overview-import","import-recording","export-clip"])$("#"+id).disabled=!s.tools;
@@ -236,6 +254,7 @@ native?.addEventListener("message",event=>{
   else if(m.type==="obsRecording") observeRecording(m);
   else if(m.type==="remoteMark") capture(m.action);
   else if(m.type==="notice") toast(m.message);
+  else if(m.type==="mediaToolsProgress"&&mediaSetupBusy) setMediaSetupMessage(m.message);
   else if(m.type==="hotkey") capture(m.action==="last30"?"30":"mark");
   else if(m.type==="progress" || m.type==="complete" || m.type==="failed") updateJob(m);
 });

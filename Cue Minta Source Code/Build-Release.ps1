@@ -1,6 +1,6 @@
 param(
     [ValidatePattern('^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$')]
-    [string]$Version = '0.1.0',
+    [string]$Version = '0.1.1',
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9][A-Za-z0-9._-]*$')]
     [string]$Repository = 'dheeraj-6/cueminta',
     [string]$OutputDirectory,
@@ -68,8 +68,8 @@ $compiler = Join-Path $compilerDir 'tasks\net472\csc.exe'
 
 $metadata = Join-Path $inputs 'ReleaseInfo.cs'
 $code = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'ReleaseInfo.cs') -Raw
-$code = $code -replace '(")0\.1\.0\.0(")', ('"' + $Version + '.0"')
-$code = $code.Replace('Version = "0.1.0"', ('Version = "' + $Version + '"'))
+$code = $code -replace '(")\d+\.\d+\.\d+\.0(")', ('"' + $Version + '.0"')
+$code = $code -replace 'Version = "\d+\.\d+\.\d+"', ('Version = "' + $Version + '"')
 $code = $code.Replace('Repository = "dheeraj-6/cueminta"', ('Repository = "' + $Repository + '"'))
 [IO.File]::WriteAllText($metadata, $code)
 & (Join-Path $PSScriptRoot 'Build-Studio.ps1') -OutputDirectory $app `

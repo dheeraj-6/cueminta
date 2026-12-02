@@ -23,6 +23,6 @@ jobs:
       - name: Build local Windows packages
         shell: powershell
         working-directory: 'Cue Minta Source Code'
-        run: .\Build-Release.ps1 -Version 0.1.0 -Candidate
+        run: .\Build-Release.ps1 -Candidate
       - name: Test Web Marker
         run: node --test tests/app.test.cjs tests/studio-downloads.test.cjs

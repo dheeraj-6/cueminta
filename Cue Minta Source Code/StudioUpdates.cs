@@ -105,35 +105,7 @@ internal sealed class StudioUpdates
         string finished = Path.Combine(directory, "CueMinta-Studio-" + release.Version + "-Windows-x64.zip");
         try
         {
-            await Task.Run(async delegate
-            {
-                var uri = release.Archive;
-                for (int redirect = 0; redirect < 5; redirect++)
-                {
-                    if (!TrustedDownload(uri)) throw new IOException("GitHub redirected to an unexpected download location.");
-                    var request = Request(uri, "application/octet-stream");
-                    using (var response = await Response(request, 30000).ConfigureAwait(false))
-                    {
-                        int code = (int)response.StatusCode;
-                        if (code >= 300 && code < 400)
-                        {
-                            Uri next;
-                            if (!Uri.TryCreate(uri, response.Headers[HttpResponseHeader.Location], out next))
-                                throw new IOException("GitHub returned an invalid download redirect.");
-                            uri = next;
-                            continue;
-                        }
-                        if (response.StatusCode != HttpStatusCode.OK ||
-                            (response.ContentLength >= 0 && response.ContentLength != release.Size))
-                            throw new IOException("The ZIP archive download size does not match the release.");
-                        using (var input = response.GetResponseStream())
-                        using (var output = new FileStream(partial, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-                            await CopyVerified(input, output, release.Size, release.Sha256, request).ConfigureAwait(false);
-                        return;
-                    }
-                }
-                throw new IOException("The ZIP archive download exceeded the GitHub redirect limit.");
-            });
+            await DownloadVerifiedZip(release.Archive, partial, release.Size, release.Sha256);
 
             // Retain Windows internet-origin checks when the user opens the downloaded file.
             MarkInternetOrigin(partial);
@@ -146,6 +118,35 @@ internal sealed class StudioUpdates
         {
             if (File.Exists(partial)) File.Delete(partial);
         }
+    }
+
+    internal static async Task DownloadVerifiedZip(Uri uri, string partial, long size, string digest, Action<int> progress = null)
+    {
+        for (int redirect = 0; redirect < 5; redirect++)
+        {
+            if (!TrustedDownload(uri)) throw new IOException("GitHub redirected to an unexpected download location.");
+            var request = Request(uri, "application/octet-stream");
+            using (var response = await Response(request, 30000).ConfigureAwait(false))
+            {
+                int code = (int)response.StatusCode;
+                if (code >= 300 && code < 400)
+                {
+                    Uri next;
+                    if (!Uri.TryCreate(uri, response.Headers[HttpResponseHeader.Location], out next))
+                        throw new IOException("GitHub returned an invalid download redirect.");
+                    uri = next;
+                    continue;
+                }
+                if (response.StatusCode != HttpStatusCode.OK ||
+                    (response.ContentLength >= 0 && response.ContentLength != size))
+                    throw new IOException("The ZIP archive download size does not match the release.");
+                using (var input = response.GetResponseStream())
+                using (var output = new FileStream(partial, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                    await CopyVerified(input, output, size, digest, request, progress).ConfigureAwait(false);
+                return;
+            }
+        }
+        throw new IOException("The ZIP archive download exceeded the GitHub redirect limit.");
     }
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
@@ -164,10 +165,11 @@ internal sealed class StudioUpdates
         }
     }
 
-    internal static async Task CopyVerified(Stream input, Stream output, long size, string digest, HttpWebRequest request = null)
+    internal static async Task CopyVerified(Stream input, Stream output, long size, string digest, HttpWebRequest request = null, Action<int> progress = null)
     {
         var buffer = new byte[128 * 1024];
         long written = 0;
+        int lastPercent = 0;
         using (var sha = SHA256.Create())
         {
             while (true)
@@ -180,6 +182,15 @@ internal sealed class StudioUpdates
                 if (written > size) throw new IOException("The ZIP archive exceeds the release size.");
                 sha.TransformBlock(buffer, 0, count, buffer, 0);
                 await output.WriteAsync(buffer, 0, count).ConfigureAwait(false);
+                if (progress != null)
+                {
+                    int percent = (int)(written * 100 / size);
+                    if (percent != lastPercent)
+                    {
+                        lastPercent = percent;
+                        progress(percent);
+                    }
+                }
             }
             sha.TransformFinalBlock(new byte[0], 0, 0);
             if (written != size || !String.Equals(BitConverter.ToString(sha.Hash).Replace("-", ""), digest, StringComparison.OrdinalIgnoreCase))

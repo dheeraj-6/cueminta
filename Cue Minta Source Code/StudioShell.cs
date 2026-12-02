@@ -537,7 +537,11 @@ internal sealed partial class StudioShell : Form
                 case "storage":
                     Process.Start(new ProcessStartInfo(Data) { UseShellExecute = true });
                     break;
+                case "downloadMediaTools":
+                    await InstallMediaTools();
+                    break;
                 case "chooseMediaTools":
+                    EnsureMediaToolsIdle();
                     using (var folder = new FolderBrowserDialog {
                         Description = "Choose the folder containing ffmpeg.exe and ffprobe.exe.",
                         SelectedPath = configuredMediaTools ?? (await GetMediaTools()).Directory ?? "",
@@ -545,14 +549,13 @@ internal sealed partial class StudioShell : Form
                         if (folder.ShowDialog(this) == DialogResult.OK) await SetMediaToolsSetting(folder.SelectedPath);
                     break;
                 case "clearMediaTools":
+                    EnsureMediaToolsIdle();
                     await SetMediaToolsSetting(null);
                     break;
                 case "retryMediaTools":
+                    EnsureMediaToolsIdle();
                     mediaToolsCheck = null;
                     await GetMediaTools();
-                    break;
-                case "openMediaToolsDownload":
-                    Process.Start(new ProcessStartInfo("https://www.gyan.dev/ffmpeg/builds/") { UseShellExecute = true });
                     break;
                 case "status":
                     var media = await GetMediaTools();
@@ -639,9 +642,13 @@ internal sealed partial class StudioShell : Form
             return;
         }
         folder = Path.GetFullPath(folder);
-        var verified = await CheckMediaTools(folder);
-        File.WriteAllText(MediaToolsSetting,folder);
-        configuredMediaTools = folder;
+        SaveVerifiedMediaTools(await CheckMediaTools(folder));
+    }
+
+    void SaveVerifiedMediaTools(MediaTools verified)
+    {
+        File.WriteAllText(MediaToolsSetting,verified.Directory);
+        configuredMediaTools = verified.Directory;
         mediaToolsCheck = Task.FromResult(verified);
     }
 
@@ -661,7 +668,7 @@ internal sealed partial class StudioShell : Form
 
     async Task<MediaTools> DiscoverMediaTools()
     {
-        var candidates = new[] { configuredMediaTools, Environment.GetEnvironmentVariable("CUEMINTA_FFMPEG_DIR"), Path.Combine(root,"tools") }
+        var candidates = new[] { configuredMediaTools, Environment.GetEnvironmentVariable("CUEMINTA_FFMPEG_DIR"), Path.Combine(root,"tools"), Path.Combine(ManagedFFmpegDirectory,"bin") }
             .Concat((Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator));
         string problem = null;
         var checkedDirectories = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -684,7 +691,7 @@ internal sealed partial class StudioShell : Form
                 if (problem == null) problem = ex.Message;
             }
         }
-        return new MediaTools { Message = problem ?? "Install FFmpeg and select the folder containing both executables." };
+        return new MediaTools { Message = problem ?? "Download FFmpeg in CueMinta or select an existing tools folder." };
     }
 
     static async Task<MediaTools> CheckMediaTools(string folder)

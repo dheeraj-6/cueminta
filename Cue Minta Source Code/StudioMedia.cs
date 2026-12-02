@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Microsoft.Web.WebView2.Core;
@@ -11,6 +12,101 @@ internal sealed partial class StudioShell
     readonly Dictionary<string,string> mediaIds = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string,string> mediaPaths = new Dictionary<string,string>(StringComparer.Ordinal);
     static readonly Regex ByteRange = new Regex(@"\Abytes=(\d*)-(\d*)\z", RegexOptions.CultureInvariant);
+
+    // Versioned Gyan Essentials Build from the provider's official GitHub mirror.
+    const string FFmpegBuild = "ffmpeg-9.1-essentials_build";
+    const long FFmpegArchiveSize = 119467219;
+    const string FFmpegArchiveSha256 = "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd";
+    static readonly Uri FFmpegArchive = new Uri("https://github.com/GyanD/codexffmpeg/releases/download/9.1/" + FFmpegBuild + ".zip");
+    string ManagedFFmpegDirectory { get { return Path.Combine(Data, "FFmpeg", FFmpegBuild); } }
+    bool installingMediaTools;
+
+    void EnsureMediaToolsIdle()
+    {
+        if (installingMediaTools) throw new InvalidOperationException("FFmpeg setup is already running.");
+    }
+
+    async Task InstallMediaTools()
+    {
+        EnsureMediaToolsIdle();
+        installingMediaTools = true;
+        try
+        {
+            string installed = ManagedFFmpegDirectory;
+            var showProgress = new Progress<string>(message => Push(new { type = "mediaToolsProgress", message }));
+            var progress = (IProgress<string>)showProgress;
+            if (HasMediaTools(Path.Combine(installed, "bin")))
+            {
+                MediaTools existing = null;
+                try { existing = await CheckMediaTools(Path.Combine(installed, "bin")); }
+                catch (InvalidOperationException) { }
+                catch (IOException) { }
+                catch (System.ComponentModel.Win32Exception) { }
+                if (existing != null)
+                {
+                    SaveVerifiedMediaTools(existing);
+                    return;
+                }
+            }
+
+            string parent = Path.GetDirectoryName(installed);
+            string session = Guid.NewGuid().ToString("N");
+            string pending = Path.Combine(parent, "setup-" + session);
+            string archive = Path.Combine(pending, "build.zip");
+            string extracted = Path.Combine(pending, "tools");
+            Directory.CreateDirectory(pending);
+            try
+            {
+                progress.Report("Downloading FFmpeg (114 MiB)...");
+                await StudioUpdates.DownloadVerifiedZip(FFmpegArchive, archive, FFmpegArchiveSize, FFmpegArchiveSha256,
+                    percent => progress.Report("Downloading FFmpeg... " + percent + "%"));
+                progress.Report("Extracting verified FFmpeg tools...");
+                await Task.Run(() => ExtractManagedFFmpeg(archive, extracted));
+                progress.Report("Checking FFmpeg compatibility...");
+                var result = await CheckMediaTools(Path.Combine(extracted, "bin"));
+                if (Directory.Exists(installed)) installed += "-" + session;
+                Directory.Move(extracted, installed);
+                result.Directory = Path.Combine(installed, "bin");
+                SaveVerifiedMediaTools(result);
+            }
+            catch (System.Net.WebException ex)
+            {
+                throw new IOException("Could not download FFmpeg. Check your connection and try again.", ex);
+            }
+            catch (System.ComponentModel.Win32Exception ex)
+            {
+                throw new IOException("Windows could not start the downloaded FFmpeg tools. Check Windows Security for details or choose an existing compatible folder.", ex);
+            }
+            finally
+            {
+                try { Directory.Delete(pending, true); }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
+        }
+        finally { installingMediaTools = false; }
+    }
+
+    internal static void ExtractManagedFFmpeg(string path, string target)
+    {
+        using (var input = File.OpenRead(path))
+        using (var zip = new ZipArchive(input, ZipArchiveMode.Read))
+        {
+            Directory.CreateDirectory(Path.Combine(target, "bin"));
+            foreach (string relative in new[] { "bin/ffmpeg.exe", "bin/ffprobe.exe", "LICENSE" })
+            {
+                var entry = zip.GetEntry(FFmpegBuild + "/" + relative);
+                if (entry == null || entry.Length <= 0 || entry.Length > 256 * 1024 * 1024)
+                    throw new IOException("The FFmpeg archive is missing an expected file.");
+                string destination = Path.Combine(target, relative);
+                using (var compressed = entry.Open())
+                using (var output = new FileStream(destination, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                    compressed.CopyTo(output);
+                if (relative.EndsWith(".exe", StringComparison.Ordinal))
+                    StudioUpdates.MarkInternetOrigin(destination);
+            }
+        }
+    }
 
     string MediaUrl(string path)
     {

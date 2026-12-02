@@ -6,6 +6,6 @@
 4. Complete the one-time FFmpeg setup.
 5. Start using CueMinta Studio.
 
-If setup appears, download the Windows **release essentials ZIP** from [Gyan](https://www.gyan.dev/ffmpeg/builds/), extract it, and choose the `bin` folder containing both FFmpeg executables. The same setup is in **Settings → FFmpeg**. Live Marker works before local editing is set up.
+If setup appears, click **Download FFmpeg**. CueMinta downloads, verifies and configures FFmpeg and FFprobe in local app data. Choose **Check again** to look for existing tools, or **Choose folder** to use your own build. The setup is also in **Settings → FFmpeg → Setup guide**. Live Marker works before FFmpeg setup.
 
 Keep companion files beside the executable. The app is unsigned and Windows may warn or block it. See the [Windows guide](https://github.com/dheeraj-6/cueminta/blob/main/Cue%20Minta%20Windows/README.md) for checksums, security, and updates.
