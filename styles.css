@@ -242,3 +242,8 @@ h2 { margin: 0; font-size: 1.375rem; font-weight: 500; letter-spacing: -.015em; 
   .live-pill { display: none; }
   .item-actions { flex-direction: column; }
 }
+
+.studio-release { display: grid; gap: 1rem; }
+.studio-links { display: flex; flex-wrap: wrap; gap: .65rem 1rem; }
+.studio-links a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.studio-release img { max-width: 100%; height: auto; border-radius: .6rem; }

@@ -1,0 +1,22 @@
+name: Windows candidate
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'Cue Minta Source Code/**'
+      - 'app.js'
+      - 'tests/**'
+      - '.github/workflows/windows-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build local Windows packages
+        shell: powershell
+        working-directory: 'Cue Minta Source Code'
+        run: .\Build-Release.ps1 -Version 0.1.0 -Candidate
+      - name: Test Web Marker
+        run: node --test tests/app.test.cjs
